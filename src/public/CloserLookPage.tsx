@@ -6,8 +6,6 @@ import { HOME_CARE, PHARMACY, PHONES, AMBULANCE_NOTE } from '../content/brochure
 type Photo = { src: string; caption: string };
 type Part = {
   id: string;
-  floor: string;
-  band: [number, number]; // top and bottom of the floor on the building cut-out, in %
   title: string;
   facts: string[];
   photos: Photo[];
@@ -18,8 +16,6 @@ type Part = {
 const PARTS: Part[] = [
   {
     id: 'laboratory',
-    floor: 'Second floor',
-    band: [11.5, 34.6],
     title: 'Laboratory',
     facts: ['In-house tests', 'Samples collected from home'],
     photos: [
@@ -45,8 +41,6 @@ const PARTS: Part[] = [
   },
   {
     id: 'theatre',
-    floor: 'First floor',
-    band: [40.5, 65.4],
     title: 'Operating theatre and procedure room',
     facts: ['3,000 surgeries', '30,000+ admissions'],
     photos: [
@@ -68,8 +62,6 @@ const PARTS: Part[] = [
   },
   {
     id: 'ground',
-    floor: 'Ground floor',
-    band: [73, 92],
     title: 'Emergency, reception and Vedh Pharma',
     facts: ['Open 24×7', AMBULANCE_NOTE],
     photos: [
@@ -117,9 +109,9 @@ export const CloserLookPage: React.FC = () => {
       <header className="cl-band">
         <div className="cl-wrap">
           <h1>A closer look at your hospital</h1>
-          <p>Real photographs from inside We Care, floor by floor.</p>
+          <p>Real photographs from inside We Care: the laboratory, operating theatre, emergency, reception and pharmacy.</p>
           <nav className="cl-floors" aria-label="Floors">
-            {PARTS.map(p => <a key={p.id} href={`#${p.id}`}><small>{p.floor}</small>{p.title.split(' and ')[0].split(',')[0]}</a>)}
+            {PARTS.map(p => <a key={p.id} href={`#${p.id}`}>{p.title.split(' and ')[0].split(',')[0]}</a>)}
           </nav>
         </div>
       </header>
@@ -129,20 +121,12 @@ export const CloserLookPage: React.FC = () => {
           <button type="button" className="cl-hero" onClick={() => setView({ part: pi, photo: 0 })} aria-label={`View photos: ${p.title}`}>
             <img src={p.photos[0].src} alt={p.photos[0].caption} loading={pi ? 'lazy' : 'eager'} />
             <span className="cl-hero-text">
-              <small>{p.floor}</small>
               <b id={`${p.id}-t`}>{p.title}</b>
               <span>{p.facts.join(' · ')}</span>
             </span>
           </button>
 
           <div className="cl-wrap cl-grid">
-            <figure className="cl-locator" aria-label={`${p.floor} of the building`}>
-              <div className="cl-building">
-                <img src="/images/living/building.webp" alt="" />
-                <i style={{ top: `${p.band[0]}%`, height: `${p.band[1] - p.band[0]}%` }} />
-              </div>
-              <figcaption>You are here: <b>{p.floor.toLowerCase()}</b></figcaption>
-            </figure>
 
             <div className="cl-body">{p.body}</div>
 

@@ -61,7 +61,6 @@ export const PHARMACY = {
   points: [
     'Open 24×7, inside the hospital',
     'Free doorstep delivery within 5 km of the hospital',
-    'Up to 10% off on medicines above ₹750',
   ],
 };
 

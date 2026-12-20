@@ -72,7 +72,6 @@ export const HomePage: React.FC = () => {
                 <p>Inside the hospital, open 24×7. Free doorstep delivery within 5 km.</p>
                 <a className="wc-link" href={`tel:${EMERGENCY_TEL}`}>Call to order · 88677 55541</a>
               </div>
-              <span className="cb-tag" aria-label="Up to 10 percent off on medicines above 750 rupees"><small>Up to</small><b>10%</b><small>off above ₹750</small></span>
             </article>
 
             <article className="cb-wa">

@@ -206,6 +206,14 @@ export const DirectoryBoard: React.FC<{ departments: Department[]; doctors: Doct
     return `Today ${list.slice(0, 2).map(range).join(', ')}`;
   };
 
+  useEffect(() => {
+    if (!narrow || !active) return;
+    // Scroll only the row of departments sideways, never the page.
+    const el = document.querySelector<HTMLElement>(`[data-dept="${active.id}"]`);
+    const list = el?.closest<HTMLElement>('.board-list');
+    if (el && list) list.scrollTo({ left: el.offsetLeft - list.offsetLeft - (list.clientWidth - el.clientWidth) / 2, behavior: 'smooth' });
+  }, [narrow, active?.id]);
+
   const plates = (dept: Department) => docsOf(dept.id).map(doc => (
     <Nameplate key={doc.id} doc={doc} dept={dept} sessions={sessions.filter(s => s.doctorId === doc.id)}
       open={openDoc === doc.id} onOpen={() => setOpenDoc(doc.id)} />
@@ -228,7 +236,7 @@ export const DirectoryBoard: React.FC<{ departments: Department[]; doctors: Doct
             const on = active?.id === d.id;
             return (
               <li key={d.id}>
-                <button type="button" className={`board-row ${on ? 'on' : ''}`} aria-current={on ? 'true' : undefined} onClick={() => setSel(d.id)}>
+                <button type="button" data-dept={d.id} className={`board-row ${on ? 'on' : ''}`} aria-current={on ? 'true' : undefined} onClick={() => setSel(d.id)}>
                   <span className="board-dept">
                     <b>{cleanDept(d.name)}</b>
                     {knFor(d.name) && <span lang="kn">{knFor(d.name)}</span>}
@@ -238,7 +246,7 @@ export const DirectoryBoard: React.FC<{ departments: Department[]; doctors: Doct
                     {todayLine(d.id) && <small>{todayLine(d.id)}</small>}
                   </span>
                 </button>
-                {on && narrow && <div className="board-inline">{plates(d)}</div>}
+                
               </li>
             );
           })}
@@ -247,7 +255,7 @@ export const DirectoryBoard: React.FC<{ departments: Department[]; doctors: Doct
       </div>
 
       <div className="board-plates" aria-live="polite">
-        {active && !narrow && (
+        {active && (
           <>
             <p className="board-plates-dept">{cleanDept(active.name)} <span lang="kn">{knFor(active.name)}</span></p>
             {plates(active)}

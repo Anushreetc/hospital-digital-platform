@@ -318,3 +318,34 @@
 .cb-wa .wc-btn{white-space:normal;text-align:center}
 @media (max-width:1280px){.cb-grid{grid-template-columns:1fr 1fr}.cb-home{grid-column:1/-1}}
 @media (max-width:700px){.cb-grid{grid-template-columns:1fr}.cb-wa{grid-template-columns:1fr}}
+
+/* ===== Light beach-blue theme for the homepage ===== */
+.wc-home .wc-map iframe{filter:saturate(.8)}
+.cb-pharma{background:var(--bb-1,#d4eaf7);color:var(--bb-ink,#163a57)}
+.cb-pharma h3{color:var(--bb-ink,#163a57)}
+.wc-home .cb-pharma p{color:var(--bb-body,#33506a)}
+.cb-pharma .wc-link{color:var(--teal)}
+/* WhatsApp panel: stack text over the phone whenever the card is narrow */
+@media (max-width:1280px){.cb-wa{grid-template-columns:1fr;justify-items:start}}
+.cb-wa>div:last-child{min-width:0}
+
+/* ===== Phones: the photo is the hero, text sits in its sky ===== */
+@media (max-width:640px){
+  .scene{padding-top:0;height:auto;min-height:0}
+  .scene.t-day{background:#c3dffb;color:#163a57}
+  .scene.t-evening{background:#7da0d2;color:#10263a}
+  .scene.t-night{background:#041e46;color:#f1f5f9}
+  .scene-content{padding:18px 18px 0}
+  .scene .scene-brand .kn{font-size:14px;color:inherit;opacity:.85}
+  .scene-brand h1{font-size:40px;color:inherit;text-shadow:none;margin-top:2px}
+  .scene-brand h1 span{font-size:18px;color:inherit;opacity:.9;margin-top:4px}
+  .scene .scene-tag{font-size:15px;color:inherit;opacity:.85;margin-top:6px}
+  .scene .scene-impact{display:none}
+  /* the photo rises into the sky colour, so text and building read as one picture */
+  .scene-media{margin-top:-28px;aspect-ratio:375/360;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%)}
+  .scene-phone-hint{color:inherit;opacity:.85;padding:10px 18px 12px}
+  .scene.t-night .scene-phone-hint{color:#c9d6e3}
+  .scene-phone-actions{background:var(--bb-2,#e7f3fb);border-bottom:1px solid var(--bb-line,#b7d4e6)}
+  .scene-phone-actions .scene-er{color:#8a1d15}
+  .scene-phone-actions .scene-er b{color:#a32219}
+}
