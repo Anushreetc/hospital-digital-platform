@@ -7,7 +7,7 @@ export const AppointmentPage: React.FC = () => {
   const { departments, doctors, preselectedDoctorId, hospitalInfo } = useHospital();
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-20">
+    <div className="wc-skin bg-slate-50 min-h-screen pb-20">
       {/* Page Header */}
       <div className="bg-gradient-to-r from-[#10294c] via-[#143d73] to-[#10294c] text-white py-14 px-4 sm:px-8 border-b border-slate-700">
         <div className="max-w-7xl mx-auto">
@@ -38,7 +38,7 @@ export const AppointmentPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <AppointmentSection
           departments={departments}
           doctors={doctors}

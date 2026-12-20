@@ -19,7 +19,7 @@ export const DoctorDetailModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-2.5 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-[95vw] sm:w-full max-h-[92vh] overflow-y-auto p-4 xs:p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-auto">
+      <div className="wc-skin bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-[95vw] sm:w-full max-h-[92vh] overflow-y-auto p-4 xs:p-6 sm:p-8 shadow-2xl relative border border-slate-100 my-auto">
         <button
           onClick={onClose}
           className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors touch-manipulation cursor-pointer z-10"

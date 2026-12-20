@@ -9,7 +9,7 @@ interface Props {
 
 export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
   return (
-    <footer className="bg-[#0A1020] text-slate-300 text-xs border-t border-slate-800">
+    <footer className="bg-[#1f2b26] text-slate-300 text-sm border-t border-[#33443c]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
           {/* Col 1: Brand & Contact */}
@@ -24,10 +24,10 @@ export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
                 {hospitalInfo.name}
               </span>
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
               24/7 Multi-Specialty Hospital and ICU committed to clinical excellence, attentive patient care, and round-the-clock emergency response in Doddaballapura, Karnataka.
             </p>
-            <div className="pt-2 text-xs text-slate-400 space-y-2">
+            <div className="pt-2 text-sm text-slate-300 space-y-2">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
                 <span>{hospitalInfo.address}</span>
@@ -49,8 +49,8 @@ export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
 
           {/* Col 2: Quick Links */}
           <div className="space-y-3">
-            <h4 className="font-bold text-white uppercase text-[11px] tracking-wider">Quick Navigation</h4>
-            <ul className="space-y-2 text-slate-400">
+            <h4 className="font-bold text-white uppercase text-sm tracking-wider">Quick Navigation</h4>
+            <ul className="space-y-2 text-slate-300">
               <li><Link to="/" className="hover:text-blue-400 transition-colors py-1 inline-block">Home</Link></li>
               <li><Link to="/#about" className="hover:text-blue-400 transition-colors py-1 inline-block">About Us</Link></li>
               <li><Link to="/specialities" className="hover:text-blue-400 transition-colors py-1 inline-block">Specialities &amp; Departments</Link></li>
@@ -62,8 +62,8 @@ export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
 
           {/* Col 3: Patients */}
           <div className="space-y-3">
-            <h4 className="font-bold text-white uppercase text-[11px] tracking-wider">Patients</h4>
-            <ul className="space-y-2 text-slate-400">
+            <h4 className="font-bold text-white uppercase text-sm tracking-wider">Patients</h4>
+            <ul className="space-y-2 text-slate-300">
               <li>
                 <Link to="/appointment" className="hover:text-blue-400 transition-colors py-1 inline-block">Book an Appointment</Link>
               </li>
@@ -78,18 +78,18 @@ export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
 
           {/* Col 4: Legal & Disclaimer */}
           <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-            <h4 className="font-bold text-white uppercase text-[11px] tracking-wider">Legal &amp; Clinical Notice</h4>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <h4 className="font-bold text-white uppercase text-sm tracking-wider">Legal &amp; Clinical Notice</h4>
+            <p className="text-sm text-slate-300 leading-relaxed">
               Medical Disclaimer: Information on this site is provided for appointment booking and clinical service guidance. In critical emergencies, please call our 24/7 hotline or visit our emergency room immediately.
             </p>
-            <div className="pt-2 flex flex-col space-y-1 text-[11px] text-slate-400">
+            <div className="pt-2 flex flex-col space-y-1 text-sm text-slate-300">
               <span className="hover:text-white cursor-pointer py-0.5">Privacy Policy</span>
               <span className="hover:text-white cursor-pointer py-0.5">Terms of Service</span>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 sm:pt-12 mt-8 sm:mt-12 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 gap-3 sm:gap-4 text-center sm:text-left">
+        <div className="pt-8 sm:pt-12 mt-8 sm:mt-12 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-300 gap-3 sm:gap-4 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} We Care Multispeciality Hospital and ICU Doddaballapura. All rights reserved.
           </div>

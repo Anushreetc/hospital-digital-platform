@@ -22,12 +22,15 @@ interface Props {
   departments: Department[];
   doctors: Doctor[];
   preselectedDoctorId?: string;
+  /** Replaces the default heading block (used by the homepage). */
+  heading?: React.ReactNode;
 }
 
 export const AppointmentSection: React.FC<Props> = ({
   departments,
   doctors,
-  preselectedDoctorId
+  preselectedDoctorId,
+  heading
 }) => {
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
@@ -141,6 +144,7 @@ export const AppointmentSection: React.FC<Props> = ({
   return (
     <section id="appointment" className="py-12 sm:py-20 bg-gradient-to-b from-white via-slate-50 to-blue-50/50 border-t border-slate-100">
       <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        {heading ?? (
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5 sm:space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] xs:text-xs font-bold uppercase tracking-wider">
             Online OPD Booking
@@ -152,6 +156,7 @@ export const AppointmentSection: React.FC<Props> = ({
             Select your department, doctor, date and available OPD slot. Your request goes directly to reception for review. A booking reference appears after successful submission.
           </p>
         </div>
+        )}
 
         {/* Confirmation Success Card */}
         {createdAppointment ? (

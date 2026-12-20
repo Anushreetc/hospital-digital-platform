@@ -226,3 +226,130 @@
   .gallery-lightbox-body img{max-height:60vh}
   .hospital-gallery-grid button.gallery-card .gallery-card-img-wrap{height:200px}
 }
+
+/* Dark sage site chrome (Dec 2026): the header flows into the hospital scene; no white bars. */
+.hospital-utility{background:#111a17;color:#b9c8c0;font-size:14px;border-bottom:1px solid #22302b}
+.hospital-utility a{color:#ffc2b9;font-weight:600}
+.hospital-header{background:#18231f;border-bottom-color:#22302b}
+.reference-header .hospital-nav{border-top-color:#25332e}
+.hospital-nav nav,.header-top-links{color:#d3ddd8;font-size:14px}
+.header-top-links a:hover{color:#fff}
+.hospital-nav nav a.text-blue-700{color:#9fd6bf!important}
+.hospital-nav nav>a:hover,.hospital-nav summary:hover{color:#fff}
+.hospital-nav details>div{background:#1f2b26;border-color:#2f3d37}
+.hospital-nav details a{color:#d3ddd8}
+.hospital-nav details a:hover{background:#2a3832}
+.hospital-menu{color:#e6ece9}
+.hospital-site .hospital-button{background:#2c6657;font-size:14px;border:1px solid rgba(255,255,255,.18)}
+.hospital-site .hospital-button:hover{background:#357a67}
+@media(max-width:850px){.hospital-nav nav{background:#18231f!important;border-bottom-color:#22302b!important}}
+@media(max-width:600px){.hospital-utility>div{font-size:13px}}
+
+/* One-row site header (Dec 2026). Transparent over the homepage scene, solid elsewhere and once scrolled. */
+.site-header{position:sticky;top:0;z-index:50;color:#e6ece9;transition:background .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+.site-header.is-overlay{position:fixed;left:0;right:0;background:linear-gradient(180deg,rgba(12,20,17,.78) 0%,rgba(12,20,17,.38) 62%,rgba(12,20,17,0) 100%)}
+.site-header.is-solid{background:rgba(24,35,31,.95);border-bottom-color:#2a3833;box-shadow:0 6px 24px rgba(8,14,12,.22)}
+@supports (backdrop-filter:blur(8px)){.site-header.is-solid{background:rgba(24,35,31,.93);backdrop-filter:blur(12px) saturate(1.1)}}
+.site-header-row{max-width:1296px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:26px;font-family:"Noto Sans",Inter,Arial,sans-serif}
+.site-logo{display:flex;align-items:center;gap:12px;color:#f4f7f3;text-decoration:none;flex:none}
+.site-logo img{height:50px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3))}
+.site-logo span{display:flex;flex-direction:column;line-height:1.15;transition:opacity .3s}
+.site-logo b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.site-logo small{font-size:14px;color:#c4d1ca}
+.site-header.is-overlay:not(.is-solid) .site-logo span{opacity:0;pointer-events:none}
+.site-nav{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.site-nav>a,.site-more summary{color:#dfe7e2;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.site-nav>a:hover,.site-more summary:hover{color:#fff}
+.site-nav>a.is-active{color:#fff;border-bottom-color:#7fc4ac}
+.site-more{position:relative}
+.site-more summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer}
+.site-more summary::-webkit-details-marker{display:none}
+.site-more[open] summary svg{transform:rotate(180deg)}
+.site-more>div{position:absolute;top:calc(100% + 10px);right:0;min-width:230px;background:#1f2b26;border:1px solid #33433c;border-radius:12px;padding:8px;display:grid;box-shadow:0 18px 40px rgba(6,12,10,.35)}
+.site-more>div a{color:#dfe7e2;padding:10px 12px;border-radius:8px;text-decoration:none}
+.site-more>div a:hover{background:#2a3832;color:#fff}
+.site-nav-emergency{display:none!important}
+.site-emergency{display:flex;flex-direction:column;line-height:1.2;color:#ffc9c1;font-weight:700;font-size:16px;text-decoration:none;padding-left:22px;border-left:1px solid rgba(223,231,226,.22);text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.site-emergency small{font-size:14px;font-weight:500;color:#c4d1ca}
+.site-book{background:#2c6657;color:#fff;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;border:1px solid rgba(214,228,220,.28);transition:background .2s}
+.site-book:hover{background:#357a67}
+.site-menu{display:none;color:#e6ece9;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center;background:transparent;border:0}
+@media(max-width:1180px){.site-emergency{display:none}.site-nav{gap:20px}}
+@media(max-width:920px){
+  .site-header-row{padding:10px 18px;gap:12px}
+  .site-logo img{height:42px}
+  .site-logo b{font-size:17px}
+  .site-logo small{display:none}
+  .site-menu{display:inline-flex;margin-left:4px}
+  .site-book{margin-left:auto;padding:10px 16px;font-size:14px}
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;background:#18231f;border-bottom:1px solid #2a3833;padding:8px 18px 18px;box-shadow:0 18px 30px rgba(6,12,10,.3)}
+  .site-nav.is-open{display:flex}
+  .site-nav>a,.site-more summary{padding:14px 0;border-bottom:1px solid #26342e;font-size:16px}
+  .site-nav>a.is-active{border-bottom-color:#26342e;color:#9fd6bf}
+  .site-more>div{position:static;box-shadow:none;border:0;background:transparent;padding:0 0 0 12px}
+  .site-nav-emergency{display:flex!important;align-items:center;gap:8px;margin-top:14px;padding:13px 14px;border-radius:12px;background:#2a1d1b;color:#ffc9c1;font-weight:700;text-decoration:none}
+}
+
+/* Inner pages, doctor details and the reception call window in the soft-sage system (Dec 2026).
+   Maps the Tailwind palette these pages use onto the homepage tokens, so no white or bright blue remains. */
+.wc-skin{--s-base:#dfe7de;--s-surface:#e8ede6;--s-tint:#d6e4dc;--s-line:#c9d3c6;--s-ink:#1f2b26;--s-body:#3d4c45;--s-muted:#53625b;--s-teal:#2c6657;--s-teal-h:#224f43;--s-leaf:#4c6a2c;--s-red:#a32219;font-family:"Noto Sans",Inter,Arial,sans-serif}
+.wc-skin.bg-slate-50,.wc-skin .bg-slate-50{background-color:var(--s-base)}
+.wc-skin.bg-white,.wc-skin .bg-white,.wc-skin .focus\:bg-white:focus{background-color:var(--s-surface)}
+.wc-skin .bg-slate-100,.wc-skin .bg-blue-50,.wc-skin .bg-blue-100,.wc-skin [class~="bg-blue-50/50"],.wc-skin .bg-emerald-50,.wc-skin .hover\:bg-slate-100:hover{background-color:var(--s-tint)}
+.wc-skin .bg-gradient-to-br{background-image:linear-gradient(140deg,#d6e4dc,#c3d4c9)}
+.wc-skin .text-slate-900,.wc-skin .text-slate-800,.wc-skin .text-\[\#10294c\],.wc-skin.text-\[\#10294c\],.wc-skin .hover\:text-\[\#10294c\]:hover,.wc-skin .text-emerald-900{color:var(--s-ink)}
+.wc-skin .text-slate-700,.wc-skin .text-slate-600,.wc-skin .hover\:text-slate-600:hover{color:var(--s-body)}
+.wc-skin .text-slate-500,.wc-skin .text-slate-400,.wc-skin .text-slate-300{color:var(--s-muted)}
+.wc-skin .border-slate-100,.wc-skin .border-slate-200,.wc-skin [class~="border-slate-200/80"],.wc-skin [class~="border-slate-200/70"],.wc-skin [class~="border-blue-200/60"],.wc-skin .border-emerald-100{border-color:var(--s-line)}
+.wc-skin .border-blue-500{border-color:var(--s-teal)}
+.wc-skin .bg-blue-600,.wc-skin .bg-\[\#195fbd\]{background-color:var(--s-teal)}
+.wc-skin .hover\:bg-blue-700:hover,.wc-skin .hover\:bg-\[\#124a96\]:hover{background-color:var(--s-teal-h)}
+.wc-skin .text-blue-500,.wc-skin .text-blue-600,.wc-skin .text-blue-700,.wc-skin .text-\[\#195fbd\],.wc-skin .hover\:text-blue-800:hover,.wc-skin .text-indigo-600,.wc-skin .text-rose-600,.wc-skin .text-amber-600,.wc-skin .text-cyan-600,.wc-skin .text-teal-600,.wc-skin .text-violet-600,.wc-skin .text-red-600,.wc-skin .text-sky-600,.wc-skin .text-pink-600,.wc-skin .text-amber-500{color:var(--s-teal)}
+.wc-skin .text-emerald-500,.wc-skin .text-emerald-600,.wc-skin .text-emerald-700{color:var(--s-leaf)}
+.wc-skin .focus\:ring-blue-600:focus{--tw-ring-color:var(--s-teal)}
+.wc-skin .shadow-sm,.wc-skin .shadow-md,.wc-skin .shadow-lg,.wc-skin .hover\:shadow-md:hover,.wc-skin [class*="shadow-blue"]{box-shadow:0 1px 2px rgba(31,43,38,.06)}
+.wc-skin .text-xs,.wc-skin .text-\[11px\],.wc-skin .text-\[10px\]{font-size:14px;line-height:1.5}
+.wc-skin .bg-rose-600{background-color:var(--s-red)}
+.wc-skin .hover\:bg-rose-700:hover{background-color:#871b14}
+.wc-skin .bg-rose-50{background-color:#f1dcd8}
+.wc-skin .text-rose-700{color:#8a1d15}
+/* the dark band at the top of each inner page continues the header */
+.wc-skin .bg-gradient-to-r{background-image:none;background-color:#18231f;border-color:#2a3833}
+.wc-skin .bg-gradient-to-r .text-slate-300{color:#c4d1ca}
+.wc-skin .bg-gradient-to-r .text-blue-300,.wc-skin .bg-gradient-to-r .text-emerald-300{color:#9fd6bf}
+.wc-skin .bg-gradient-to-r .text-amber-300{color:#e2c58f;letter-spacing:.04em;text-transform:none;font-size:15px}
+.wc-skin .bg-gradient-to-r h1{font-weight:600;letter-spacing:-.01em}
+.wc-skin .bg-gradient-to-r [class~="bg-amber-500/20"],.wc-skin .bg-gradient-to-r [class~="bg-rose-500/20"]{background-color:rgba(255,201,193,.12);color:#ffc9c1}
+.wc-skin .bg-amber-500{background-color:#e2c58f;color:#1f2b26}
+.wc-skin .hover\:bg-amber-400:hover{background-color:#ebd3a5}
+/* reception call window */
+.wc-call{background:#e8ede6;border-color:#c9d3c6}
+.wc-call>div:first-child{background:#18231f!important;border-color:#2a3833!important}
+.wc-call>div:first-child h3{color:#f1f4ef!important}
+.wc-call>div:first-child .text-slate-500,.wc-call>div:first-child .text-slate-600{color:#c4d1ca!important}
+.wc-call>div:first-child .bg-slate-50{background:#24332d!important;border-color:#33433c!important}
+.wc-call>div:first-child button.text-slate-500{color:#c4d1ca!important}
+.wc-call>div:first-child button:hover{color:#fff!important}
+.wc-call>div:first-child .hover\:bg-slate-100:hover{background:#2a3832!important}
+.wc-call .border-slate-200{border-color:#c9d3c6}
+.wc-call .bg-blue-50{background:#d6e4dc}
+.wc-call .border-blue-200{border-color:#9fbfb0}
+.wc-skin [class*="bg-blue-50"],.wc-skin [class*="bg-blue-100"],.wc-skin [class*="bg-emerald-100"],.wc-skin [class*="bg-emerald-50"],.wc-skin [class*="bg-slate-50/"],.wc-skin [class*="bg-indigo-50"],.wc-skin [class*="bg-sky-50"]{background-color:var(--s-tint)}
+.wc-skin [class*="bg-amber-50"]{background-color:#ece3cf}
+.wc-skin [class*="text-blue-800"],.wc-skin [class*="text-blue-900"],.wc-skin [class*="text-indigo-700"],.wc-skin [class*="text-indigo-800"]{color:var(--s-teal)}
+.wc-skin [class*="text-emerald-800"],.wc-skin [class*="text-amber-800"],.wc-skin [class*="text-amber-700"]{color:#3f5a24}
+.wc-skin [class*="border-blue-1"],.wc-skin [class*="border-blue-2"],.wc-skin [class*="border-amber-"],.wc-skin [class*="border-emerald-2"]{border-color:var(--s-line)}
+.wc-skin .uppercase{text-transform:none;letter-spacing:.01em}
+.wc-skin [class*="rounded-full"][class*="uppercase"]{font-size:14px;letter-spacing:.01em;padding:5px 12px}
+.wc-skin figure,.hospital-site .care-photo-strip figure{background:#1f2b26}
+.wc-skin figcaption{font-size:14px}
+.wc-skin #appointment{background:var(--s-base)!important;background-image:none!important;border:0!important}
+.wc-skin #appointment form{background:var(--s-surface)!important;border-color:var(--s-line)!important;box-shadow:none!important;border-radius:18px!important}
+.wc-skin #appointment form label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:500!important;color:var(--s-body)!important}
+.wc-skin #appointment form label svg,.wc-skin #appointment [class*="text-blue"]{color:var(--s-teal)!important}
+.wc-skin #appointment form input,.wc-skin #appointment form select,.wc-skin #appointment form textarea{background:#eef2ec!important;border-color:#7c8f84!important;color:var(--s-ink)!important;font-size:16px!important;border-radius:10px!important}
+.wc-skin #appointment form input:focus,.wc-skin #appointment form select:focus,.wc-skin #appointment form textarea:focus{border-color:var(--s-teal)!important;outline:3px solid var(--s-tint)!important;box-shadow:none!important}
+.wc-skin #appointment form button[type=submit]{background:var(--s-teal)!important;background-image:none!important;box-shadow:none!important;border-radius:10px!important;font-weight:600!important;font-size:16px!important}
+.wc-skin #appointment form button[type=submit]:hover{background:var(--s-teal-h)!important}
+.wc-skin #appointment .booking-service-note{background:var(--s-tint);border-color:var(--s-line);color:var(--s-body)}
+.wc-skin iframe[src*="google.com/maps"],.wc-skin iframe[src*="maps.google"]{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.95) contrast(.95)}

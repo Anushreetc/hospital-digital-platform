@@ -28,7 +28,7 @@ export const UnifiedVoiceAgent: React.FC = () => {
       {!isOpen && (
         <button
           onClick={open}
-          className="fixed bottom-5 right-5 z-40 bg-[#195fbd] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-sm active:scale-95 transition-all flex items-center gap-3 border-2 border-slate-200 cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 bg-[#2c6657] hover:bg-[#224f43] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-md active:scale-95 transition-all flex items-center gap-3 border-2 border-[#f1f4ef] cursor-pointer"
           aria-label="Call hospital reception"
         >
           <div className="relative flex items-center justify-center">
@@ -37,14 +37,14 @@ export const UnifiedVoiceAgent: React.FC = () => {
           </div>
           <div className="text-left hidden xs:block">
             <div className="text-xs font-black tracking-wide">Call Reception</div>
-            <div className="text-[10px] text-blue-100 font-semibold tracking-wide">ಕನ್ನಡ · English · Hands-free</div>
+            <div className="text-[11px] text-white/90 font-semibold tracking-wide">ಕನ್ನಡ · English · Hands-free</div>
           </div>
         </button>
       )}
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-2 sm:p-4 animate-in fade-in duration-200">
-          <div className="bg-white text-[#10294c] rounded-3xl max-w-lg w-full shadow-sm border border-slate-200 relative flex flex-col h-[680px] max-h-[96vh] overflow-hidden">
+          <div className="wc-skin wc-call bg-white text-[#10294c] rounded-3xl max-w-lg w-full shadow-sm border border-slate-200 relative flex flex-col h-[680px] max-h-[96vh] overflow-hidden">
             <div className="px-4 py-3.5 bg-white border-b border-slate-200 flex items-center justify-between z-10 shrink-0">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-2xl bg-[#195fbd] flex items-center justify-center shadow-sm ">
