@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { HospitalInfo } from '../types';
+import { PHONES, AMBULANCE_NOTE } from '../content/brochure';
 import { ShieldCheck, PhoneCall, Mail, MapPin, Ambulance } from 'lucide-react';
 
 interface Props {
@@ -34,11 +35,15 @@ export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
               </div>
               <div className="flex items-center gap-2">
                 <PhoneCall className="w-4 h-4 text-slate-500 shrink-0" />
-                <span>Helpline: <strong className="text-white">{hospitalInfo.phone}</strong></span>
+                <span>Emergency: <strong className="text-white">{PHONES.emergency.label} / {PHONES.emergency2.label}</strong></span>
+              </div>
+              <div className="flex items-center gap-2">
+                <PhoneCall className="w-4 h-4 text-slate-500 shrink-0" />
+                <span>Appointments: <strong className="text-white">{PHONES.appointments.label}</strong></span>
               </div>
               <div className="flex items-center gap-2">
                 <Ambulance className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>24/7 Ambulance: <strong className="text-white">{hospitalInfo.ambulancePhone || '+91 93530 61993'}</strong></span>
+                <span>24/7 Ambulance: <strong className="text-white">{hospitalInfo.ambulancePhone || '+91 93530 61993'}</strong> · {AMBULANCE_NOTE}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-slate-500 shrink-0" />

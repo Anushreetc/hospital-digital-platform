@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useHospital } from './HospitalContext';
+import { treatmentsFor, MORE_SERVICES, CENTRES, PHONES } from '../content/brochure';
 import {
   HeartPulse,
   Brain,
@@ -100,6 +101,11 @@ export const SpecialitiesPage: React.FC = () => {
                   <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     {dept.description}
                   </p>
+                  {treatmentsFor(dept.name) && (
+                    <p className="text-sm text-slate-700 leading-relaxed mb-2">
+                      <strong className="text-slate-900">Treatments:</strong> {treatmentsFor(dept.name)}
+                    </p>
+                  )}
 
                   {deptDoctors.length > 0 && (
                     <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
@@ -135,6 +141,30 @@ export const SpecialitiesPage: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Services from the brochure that have no listed doctor here */}
+        <section className="mt-14" aria-labelledby="more-services">
+          <h2 id="more-services" className="text-2xl sm:text-3xl font-bold text-slate-900">Also at the hospital</h2>
+          <p className="mt-2 text-slate-600 text-base max-w-2xl">Emergency, diagnostics and further specialities. Call reception on{' '}
+            <a className="font-semibold text-blue-700 underline" href={`tel:${PHONES.appointments.tel}`}>{PHONES.appointments.label}</a> to see a specialist.</p>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {MORE_SERVICES.map(m => (
+              <div key={m.name} className="bg-white rounded-2xl border border-slate-200 p-5">
+                <h3 className="text-lg font-bold text-slate-900">{m.name}</h3>
+                <p className="mt-1 text-slate-600 text-base leading-relaxed">{m.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14" aria-labelledby="centres">
+          <h2 id="centres" className="text-2xl sm:text-3xl font-bold text-slate-900">Centres of excellence</h2>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            {CENTRES.map(c => (
+              <li key={c} className="bg-white border border-slate-200 rounded-full px-4 py-2 text-base font-semibold text-slate-800">{c}</li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   );

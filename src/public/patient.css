@@ -353,3 +353,5 @@
 .wc-skin #appointment form button[type=submit]:hover{background:var(--s-teal-h)!important}
 .wc-skin #appointment .booking-service-note{background:var(--s-tint);border-color:var(--s-line);color:var(--s-body)}
 .wc-skin iframe[src*="google.com/maps"],.wc-skin iframe[src*="maps.google"]{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.95) contrast(.95)}
+.site-nav>a,.site-more summary,.site-emergency,.site-emergency small{white-space:nowrap}
+@media(max-width:1320px){.site-emergency{display:none}}

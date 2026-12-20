@@ -5,6 +5,7 @@ import { AppointmentSection } from '../sections/AppointmentSection';
 import { useTimeOfDay } from '../components/LivingBuilding';
 import { HospitalScene } from '../components/HospitalScene';
 import { DoctorsByDepartment } from '../components/DoctorsByDepartment';
+import { ABOUT, MISSION, VISION, IMPACT, LEADERSHIP, PHARMACY, WHATSAPP, WHATSAPP_HELP } from '../content/brochure';
 import './home.css';
 
 const EMERGENCY_TEL = '+918867755541';
@@ -72,7 +73,50 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* 3. Doctors, by department */}
+      {/* 3. About: who we are, in the brochure's words and numbers */}
+      <section className="wc-about" aria-labelledby="wc-about-title">
+        <div className="wc-wrap">
+          <div className="wc-about-main">
+            <h2 id="wc-about-title">World-class healthcare in your neighbourhood</h2>
+            <p className="wc-about-lead">{ABOUT}</p>
+            <div className="wc-about-mv">
+              <div>
+                <h3>Our mission</h3>
+                <ul>{MISSION.map(m => <li key={m}>{m}</li>)}</ul>
+              </div>
+              <div>
+                <h3>Our vision</h3>
+                <ul>{VISION.map(v => <li key={v}>{v}</li>)}</ul>
+              </div>
+            </div>
+          </div>
+          <aside className="wc-impact" aria-label="Lives we have touched">
+            <h3>Lives we have touched</h3>
+            <dl>
+              {IMPACT.map(i => (
+                <div key={i.label}><dt>{i.label}</dt><dd>{i.value}</dd></div>
+              ))}
+            </dl>
+          </aside>
+          <div className="wc-leaders">
+            <h3>Hospital leadership</h3>
+            <ul>
+              {LEADERSHIP.map(l => (
+                <li key={l.name}>
+                  <span className="wc-leader-photo" aria-hidden="true">{l.initials}</span>
+                  <div>
+                    <b>{l.name}</b>
+                    <small>{l.role}</small>
+                    <a href={`tel:${l.tel}`}>{l.phone}</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Doctors, by department */}
       <section className="wc-docs" aria-labelledby="wc-doc-title">
         <div className="wc-wrap">
           <div className="wc-head">
@@ -86,7 +130,44 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Booking: the real booking form */}
+      {/* 5. Care that reaches home: pharmacy, home care, WhatsApp */}
+      <section className="wc-beyond" aria-labelledby="wc-beyond-title">
+        <div className="wc-wrap">
+          <div className="wc-head">
+            <div>
+              <h2 id="wc-beyond-title">Care beyond the hospital</h2>
+              <p className="wc-intro">Medicines, nursing and tests at your door, and the hospital one message away.</p>
+            </div>
+          </div>
+          <div className="wc-beyond-grid">
+            <article>
+              <h3>{PHARMACY.name}</h3>
+              <p className="wc-beyond-sub">The hospital pharmacy</p>
+              <ul>{PHARMACY.points.map(p => <li key={p}>{p}</li>)}</ul>
+              <a className="wc-btn wc-btn-outline" href={`tel:${EMERGENCY_TEL}`}>Call to order: 88677 55541</a>
+            </article>
+            <article>
+              <h3>Care at home</h3>
+              <p className="wc-beyond-sub">Our team comes to you</p>
+              <ul>
+                <li>Nursing: dressing, injections, catheter and tracheostomy care</li>
+                <li>Blood, urine and other samples collected from home</li>
+                <li>Physiotherapy at home with a plan made for you</li>
+                <li>Oxygen concentrator, wheelchair, patient cot and more, to rent or buy</li>
+              </ul>
+              <Link className="wc-btn wc-btn-outline" to="/patient-guide#home-care">All home care services</Link>
+            </article>
+            <article className="wa">
+              <h3>We are one tap away</h3>
+              <p className="wc-beyond-sub">On WhatsApp, {WHATSAPP.label}</p>
+              <ul className="wc-wa-list">{WHATSAPP_HELP.map(w => <li key={w}>{w}</li>)}</ul>
+              <a className="wc-btn wc-btn-primary" href={WHATSAPP.link} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Booking: the real booking form */}
       <div className="wc-book">
         <AppointmentSection
           departments={departments}
@@ -101,7 +182,7 @@ export const HomePage: React.FC = () => {
         />
       </div>
 
-      {/* 5. Visit */}
+      {/* 7. Visit */}
       <section className="wc-visit" aria-labelledby="wc-visit-title">
         <div className="wc-wrap">
           <div>

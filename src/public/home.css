@@ -201,3 +201,60 @@
   .scene-phone-actions .scene-er{flex-direction:row;align-items:baseline;gap:8px;padding-right:72px}
   .scene-phone-actions .scene-er span{white-space:nowrap}
 }
+
+/* Pointer line from the floor caption to its floor (desktop) */
+.scene-lead{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:visible;animation:wc-in .5s ease both}
+.scene-lead line{stroke:rgba(236,242,238,.7);stroke-width:1.25;stroke-dasharray:4 4}
+.scene-lead circle{fill:#9fd6bf;stroke:rgba(12,24,21,.6);stroke-width:2}
+@media (min-width:641px){.scene .scene-hint{margin-bottom:34px}}
+
+/* About */
+.wc-home .wc-about{background:var(--base);border-bottom:1px solid var(--line)}
+.wc-about .wc-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px}
+.wc-about h2{font-size:clamp(28px,3vw,38px);line-height:1.15;max-width:560px}
+.wc-home .wc-about-lead{color:var(--body);font-size:18px;line-height:1.65;margin-top:16px;max-width:620px}
+.wc-about-mv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.wc-about h3{font-size:17px;margin-bottom:10px}
+.wc-about-mv ul,.wc-beyond ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wc-about-mv li,.wc-beyond li{position:relative;padding-left:18px;color:var(--body);line-height:1.5}
+.wc-about-mv li:before,.wc-beyond li:before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal);opacity:.7}
+.wc-impact{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;align-self:start}
+.wc-impact dl{margin:6px 0 0}
+.wc-impact dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wc-impact dl>div:last-child{border-bottom:0;padding-bottom:0}
+.wc-impact dt{color:var(--body)}
+.wc-impact dd{margin:0;font-size:26px;font-weight:600;color:var(--teal);letter-spacing:-.01em}
+.wc-leaders{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
+.wc-leaders ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.wc-leaders li{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.wc-leader-photo{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:20px;color:var(--teal);background:linear-gradient(160deg,#d6e4dc,#c3d4c9)}
+.wc-leaders b{display:block;font-size:17px;color:var(--ink)}
+.wc-leaders small{display:block;color:var(--muted);font-size:14px}
+.wc-leaders a{display:inline-block;margin-top:4px;color:var(--teal);font-weight:600;text-decoration:none}
+.wc-leaders a:hover{text-decoration:underline}
+/* Care beyond the hospital */
+.wc-home .wc-beyond{background:var(--base);border-top:1px solid var(--line)}
+.wc-beyond-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wc-beyond-grid article{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.wc-beyond-grid h3{font-size:21px}
+.wc-home .wc-beyond-sub{color:var(--muted);margin:2px 0 16px}
+.wc-beyond-grid ul{margin-bottom:22px!important}
+.wc-beyond-grid .wc-btn{margin-top:auto;align-self:flex-start}
+.wc-beyond-grid .wa{background:#1f2b26;border-color:#1f2b26}
+.wc-beyond-grid .wa h3{color:#f1f4ef}
+.wc-home .wc-beyond-grid .wa .wc-beyond-sub{color:#c4d1ca}
+.wc-wa-list{display:flex!important;flex-wrap:wrap;gap:8px!important}
+.wc-beyond .wc-wa-list li{padding:6px 12px;border:1px solid #3a4b44;border-radius:999px;color:#dfe7e2;font-size:14px}
+.wc-beyond .wc-wa-list li:before{display:none}
+@media (max-width:1000px){
+  .wc-about .wc-wrap{grid-template-columns:1fr}
+  .wc-beyond-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wc-about-mv{grid-template-columns:1fr}
+  .wc-home .wc-about-lead{font-size:17px}
+  .wc-impact dd{font-size:22px}
+  .wc-beyond-grid .wc-btn{align-self:stretch;text-align:center;justify-content:center}
+}
+.wc-home .wc-about{background:var(--surface)}
+.wc-about .wc-impact,.wc-about .wc-leaders li{background:var(--base)}

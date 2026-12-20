@@ -1,5 +1,6 @@
 import React from 'react';
 import { HospitalInfo } from '../types';
+import { PHONES, LEADERSHIP, WHATSAPP_HELP, AMBULANCE_NOTE } from '../content/brochure';
 import { Phone, MapPin, Mail, Clock, MessageSquare, ExternalLink } from 'lucide-react';
 
 interface Props {
@@ -32,15 +33,23 @@ export const ContactSection: React.FC<Props> = ({ hospitalInfo }) => {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 text-xs sm:text-sm">Emergency, ICU &amp; Reception</h4>
-                  <a href={`tel:${hospitalInfo.emergencyPhone}`} className="text-xs sm:text-sm font-semibold text-rose-600 hover:underline block break-all">
-                    🚨 {hospitalInfo.emergencyPhone} (24/7 Emergency &amp; ICU)
-                  </a>
-                  <a href={`tel:${hospitalInfo.ambulancePhone || '+919353061993'}`} className="text-xs font-semibold text-amber-700 hover:underline block pt-0.5">
-                    🚑 {hospitalInfo.ambulancePhone || '+91 93530 61993'} (Ambulance Hotline)
-                  </a>
-                  <a href={`tel:${hospitalInfo.phone}`} className="text-[11px] sm:text-xs text-slate-600 hover:underline block pt-0.5">
-                    📞 {hospitalInfo.phone} (OPD &amp; Help Desk)
-                  </a>
+                  <p className="text-sm text-slate-700">
+                    Emergency, 24×7:{' '}
+                    <a href={`tel:${PHONES.emergency.tel}`} className="font-semibold text-rose-700 hover:underline">{PHONES.emergency.label}</a>
+                    {' / '}
+                    <a href={`tel:${PHONES.emergency2.tel}`} className="font-semibold text-rose-700 hover:underline">{PHONES.emergency2.label}</a>
+                  </p>
+                  <p className="text-sm text-slate-700 pt-0.5">
+                    Appointments:{' '}
+                    <a href={`tel:${PHONES.appointments.tel}`} className="font-semibold text-blue-700 hover:underline">{PHONES.appointments.label}</a>
+                    {' / '}
+                    <a href={`tel:${PHONES.appointmentsMain.tel}`} className="font-semibold text-blue-700 hover:underline">{PHONES.appointmentsMain.label}</a>
+                  </p>
+                  <p className="text-sm text-slate-700 pt-0.5">
+                    Ambulance:{' '}
+                    <a href={`tel:${hospitalInfo.ambulancePhone || '+919353061993'}`} className="font-semibold text-blue-700 hover:underline">{hospitalInfo.ambulancePhone || '+91 93530 61993'}</a>
+                    <span className="text-slate-500"> · {AMBULANCE_NOTE}</span>
+                  </p>
                 </div>
               </div>
 
@@ -59,6 +68,7 @@ export const ContactSection: React.FC<Props> = ({ hospitalInfo }) => {
                     <span>{hospitalInfo.whatsAppNumber} (Chat with Us)</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
+                  <p className="text-sm text-slate-600 pt-0.5">{WHATSAPP_HELP.join(' · ')}</p>
                 </div>
               </div>
 
@@ -72,6 +82,18 @@ export const ContactSection: React.FC<Props> = ({ hospitalInfo }) => {
                     {hospitalInfo.email}
                   </a>
                 </div>
+              </div>
+
+              <div className="border-t border-slate-200/60 pt-3 sm:pt-4">
+                <h4 className="font-bold text-slate-900 text-sm">Hospital management</h4>
+                <ul className="mt-2 space-y-2">
+                  {LEADERSHIP.map(l => (
+                    <li key={l.name} className="text-sm text-slate-700">
+                      <strong className="text-slate-900">{l.name}</strong>, {l.role}:{' '}
+                      <a href={`tel:${l.tel}`} className="font-semibold text-blue-700 hover:underline">{l.phone}</a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="flex items-center gap-3 border-t border-slate-200/60 pt-3 sm:pt-4">

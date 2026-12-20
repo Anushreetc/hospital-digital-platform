@@ -5,6 +5,7 @@ import { TariffsSection } from '../sections/TariffsSection';
 import { PatientGuideSection } from '../sections/PatientGuideSection';
 import { FacilitiesSection } from '../sections/FacilitiesSection';
 import { FaqSection } from '../sections/FaqSection';
+import { HOME_CARE, PHARMACY, PHONES } from '../content/brochure';
 import { ShieldCheck, Bed, FileText, Activity, Phone, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 export const PatientGuidePage: React.FC = () => {
@@ -155,6 +156,40 @@ export const PatientGuidePage: React.FC = () => {
                   Book Package <ArrowUpRight size={14} />
                 </button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Home care services, from the hospital brochure */}
+        <section id="home-care" className="py-12 bg-white border-t border-slate-200/70 scroll-mt-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Home care services</h2>
+              <p className="mt-2 text-slate-600 text-base leading-relaxed">
+                Nursing, tests and physiotherapy at your home, and medical equipment to buy or rent. Call{' '}
+                <a className="font-semibold text-blue-700 underline" href={`tel:${PHONES.appointments.tel}`}>{PHONES.appointments.label}</a> to arrange a visit.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                { title: 'Nursing care at home', items: HOME_CARE.nursing },
+                { title: 'Lab samples collected from home', items: HOME_CARE.lab },
+                { title: 'Physiotherapy at home', items: HOME_CARE.physio },
+                { title: 'Available to buy', items: HOME_CARE.buy },
+                { title: 'Available to rent', items: HOME_CARE.rent },
+                { title: `${PHARMACY.name} pharmacy`, items: PHARMACY.points },
+              ].map(card => (
+                <div key={card.title} className="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+                  <h3 className="text-lg font-bold text-slate-900 mb-3">{card.title}</h3>
+                  <ul className="space-y-2">
+                    {card.items.map(item => (
+                      <li key={item} className="flex gap-2 text-slate-700 text-base leading-snug">
+                        <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" /> {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </section>

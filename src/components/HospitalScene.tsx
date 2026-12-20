@@ -87,23 +87,29 @@ export const HospitalScene: React.FC<{ time: TimeOfDay; children: React.ReactNod
   const f = floor >= 0 ? FLOORS[floor] : null;
   // The label sits inside the floor's own glass, at its lower-left corner, so it always belongs to that floor.
   const phone = size.w <= PHONE_MAX;
+  const labelRef = useRef<HTMLDivElement>(null);
+  const [labelBox, setLabelBox] = useState<{ right: number; mid: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = labelRef.current, host = ref.current;
+    if (!el || !host) { setLabelBox(null); return; }
+    const a = el.getBoundingClientRect(), b = host.getBoundingClientRect();
+    setLabelBox({ right: a.right - b.left, mid: a.top - b.top + a.height / 2 });
+  }, [floor, size.w, size.h]);
   let label: React.CSSProperties | null = null;
   if (phone) {
     // Phones: one caption just under the photo, so it never covers the building.
     label = { left: 16, right: 16, top: size.h + 12, transform: 'none', maxWidth: 'none', width: 'auto' };
   } else if (f) {
+    // Desktop: the caption stands in the open space at the lower left, clear of the rooms,
+    // and a thin line points to the floor it describes.
+    label = { left: Math.max(28, (size.w - 1240) / 2), bottom: 84, top: 'auto', transform: 'none', width: 280, maxWidth: 280 };
+  }
+  // Where the pointer line ends: the middle of the floor's left edge.
+  let lead: { x1: number; y1: number; x2: number; y2: number } | null = null;
+  if (f && !phone && labelBox) {
     const xs = f.poly.map(p => p[0]), ys = f.poly.map(p => p[1]);
-    if (f.key === 'gf') {
-      // The ground floor is small: its label stands beside it (right, or left if there is no room).
-      const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-      const r = px(Math.max(...xs) + 1, cy), l = px(Math.min(...xs) - 1, cy);
-      label = r.x + 230 < size.w
-        ? { left: r.x, top: r.y, transform: 'translateY(-50%)' }
-        : { right: Math.max(size.w - l.x, 8), top: l.y, transform: 'translateY(-50%)', textAlign: 'right' };
-    } else {
-      const corner = px(Math.min(...xs) + 1.2, Math.max(...ys) - 1.5);
-      label = { left: Math.max(corner.x, 12), top: corner.y };
-    }
+    const end = px(Math.min(...xs) + 1.5, (Math.min(...ys) + Math.max(...ys)) / 2);
+    lead = { x1: labelBox.right, y1: labelBox.mid, x2: end.x, y2: end.y };
   }
 
   return (
@@ -154,8 +160,14 @@ export const HospitalScene: React.FC<{ time: TimeOfDay; children: React.ReactNod
           );
         })}
 
+        {lead && (
+          <svg className="scene-lead" width={size.w} height={size.h} aria-hidden="true">
+            <line x1={lead.x1} y1={lead.y1} x2={lead.x2} y2={lead.y2} />
+            <circle cx={lead.x2} cy={lead.y2} r="5" />
+          </svg>
+        )}
         {f && label && (
-          <div className="scene-label" style={label} aria-live="polite">
+          <div className="scene-label" ref={labelRef} style={label} aria-live="polite">
             <b key={f.key}>{f.title}</b>
             <span>{f.fact}</span>
           </div>
