@@ -1,15 +1,14 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useHospital } from './HospitalContext';
 import { TariffsSection } from '../sections/TariffsSection';
 import { PatientGuideSection } from '../sections/PatientGuideSection';
-import { FacilitiesSection } from '../sections/FacilitiesSection';
 import { FaqSection } from '../sections/FaqSection';
 import { HOME_CARE, PHARMACY, PHONES } from '../content/brochure';
 import { ShieldCheck, Bed, FileText, Activity, Phone, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 export const PatientGuidePage: React.FC = () => {
-  const { hospitalInfo, facilities } = useHospital();
+  const { hospitalInfo } = useHospital();
   const navigate = useNavigate();
 
   const handleBook = () => {
@@ -198,7 +197,14 @@ export const PatientGuidePage: React.FC = () => {
         <PatientGuideSection hospitalInfo={hospitalInfo} onBookClick={handleBook} />
 
         {/* Hospital Facilities */}
-        <FacilitiesSection facilities={facilities} />
+        <section className="py-12 border-t border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link to="/a-closer-look" className="ct-look">
+              <img src="/images/hospital-gallery-2.jpg" alt="" loading="lazy" />
+              <span><b>A closer look at your hospital</b><small>Real photos of the laboratory, operating theatre, ICU team, reception and pharmacy.</small><em>See the photos</em></span>
+            </Link>
+          </div>
+        </section>
 
         {/* Frequently Asked Questions */}
         <FaqSection />

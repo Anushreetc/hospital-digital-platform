@@ -20,9 +20,9 @@ interface Floor { key: string; title: string; to: string; poly: Pt[] }
 
 /** Glass of each floor, in % of the scene image. */
 const FLOORS: Floor[] = [
-  { key: 'lab', title: 'Laboratory', to: '/specialities#laboratory', poly: [[49, 12.3], [88.3, 14.5], [88.3, 37.5], [49, 37.5]] },
-  { key: 'ot', title: 'Operating theatre and wards', to: '/patient-guide', poly: [[48.3, 38.3], [89.5, 39.3], [89.5, 61.5], [48.3, 61]] },
-  { key: 'gf', title: 'Emergency, reception and Vedh Pharma', to: '/contact', poly: [[52.5, 65.8], [79.5, 65.8], [79.5, 84], [52.5, 84]] },
+  { key: 'lab', title: 'Laboratory', to: '/a-closer-look#laboratory', poly: [[49, 12.3], [88.3, 14.5], [88.3, 37.5], [49, 37.5]] },
+  { key: 'ot', title: 'Operating theatre and wards', to: '/a-closer-look#theatre', poly: [[48.3, 38.3], [89.5, 39.3], [89.5, 61.5], [48.3, 61]] },
+  { key: 'gf', title: 'Emergency, reception and Vedh Pharma', to: '/a-closer-look#ground', poly: [[52.5, 65.8], [79.5, 65.8], [79.5, 84], [52.5, 84]] },
 ];
 
 /** Trees that rustle, and the open sky where clouds drift / stars twinkle, in % of the scene. */
@@ -145,7 +145,7 @@ export const HospitalScene: React.FC<{ time: TimeOfDay; children: React.ReactNod
         })}
 
       </div>
-      <p className="scene-phone-hint">Tap a floor to look inside. Tap it again to see more.</p>
+      <p className="scene-phone-hint">Tap a floor to look inside, tap again for photos.</p>
       <div className="scene-shade" aria-hidden="true" />
       <div className="scene-content">{children}</div>
     </section>

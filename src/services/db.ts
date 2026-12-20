@@ -204,6 +204,12 @@ export const publicApi = {
     };
   },
 
+  /** Every doctor's weekly OPD sessions (day 0 = Sunday), for the directory board. */
+  async getAllSchedules(): Promise<Array<{ doctorId: string; day: number; start: string; end: string }>> {
+    const rows = check(await supabase.from('doctor_schedules').select('doctor_id, day_of_week, start_time, end_time').order('start_time'));
+    return (rows ?? []).map((r: any) => ({ doctorId: r.doctor_id, day: r.day_of_week, start: r.start_time, end: r.end_time }));
+  },
+
   async getAvailableSlots(doctorId: string, date: string): Promise<Array<{ time: string; label: string; available: number }>> {
     const rows = check(await supabase.rpc('get_available_slots', { p_doctor_id: doctorId, p_date: date }));
     return (rows ?? []).map((r: any) => ({ time: r.slot_time, label: formatTime(r.slot_time), available: r.available }));

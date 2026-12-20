@@ -1,6 +1,7 @@
 import React from 'react';
 import { useHospital } from './HospitalContext';
 import { ContactSection } from '../sections/ContactSection';
+import { PHONES, WHATSAPP } from '../content/brochure';
 import { Phone, MapPin, Ambulance, Clock, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -42,8 +43,17 @@ export const ContactPage: React.FC = () => {
         </div>
       </div>
 
+      {/* The three things people come here to do */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="ct-actions">
+          <a className="ct-er" href={`tel:${PHONES.emergency.tel}`}><small>Emergency, 24×7</small><b>Call {PHONES.emergency.label}</b></a>
+          <a className="ct-wa" href={WHATSAPP.link} target="_blank" rel="noreferrer"><small>Book or ask a question</small><b>WhatsApp us</b></a>
+          <a className="ct-map" href="https://maps.google.com/?q=We+Care+Multispeciality+Hospital+and+ICU+Doddaballapura" target="_blank" rel="noreferrer"><small>D'Cross Main Road, near Federal Bank</small><b>Get directions</b></a>
+        </div>
+      </div>
+
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">

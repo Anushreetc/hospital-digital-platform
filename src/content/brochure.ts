@@ -113,3 +113,13 @@ export const MORE_SERVICES = [
   { name: 'Rheumatology', text: 'Rheumatic and autoimmune diseases, arthritis, joint pain and vasculitis.' },
   { name: 'Diabetology', text: 'Diagnosis and long-term care of diabetes.' },
 ];
+
+/** Kannada names of the departments, matched by keyword. */
+export const KN_NAMES: Array<[RegExp, string]> = [
+  [/neuro/i, 'ನರರೋಗ ಚಿಕಿತ್ಸೆ'], [/ortho/i, 'ಮೂಳೆ ಚಿಕಿತ್ಸೆ'], [/gyn|obst/i, 'ಪ್ರಸೂತಿ ಮತ್ತು ಸ್ತ್ರೀರೋಗ'], [/paed|pediat/i, 'ಮಕ್ಕಳ ಚಿಕಿತ್ಸೆ'],
+  [/medicine/i, 'ಸಾಮಾನ್ಯ ವೈದ್ಯಕೀಯ'], [/\bENT\b|ear, nose/i, 'ಕಿವಿ, ಮೂಗು, ಗಂಟಲು'], [/uro/i, 'ಮೂತ್ರಶಾಸ್ತ್ರ'],
+  [/nephro/i, 'ಮೂತ್ರಪಿಂಡ ಚಿಕಿತ್ಸೆ'], [/pulmo/i, 'ಶ್ವಾಸಕೋಶ ಚಿಕಿತ್ಸೆ'], [/derma/i, 'ಚರ್ಮ ಚಿಕಿತ್ಸೆ'],
+  [/gastro/i, 'ಜೀರ್ಣಾಂಗ ಚಿಕಿತ್ಸೆ'], [/dent|maxill/i, 'ದಂತ ಚಿಕಿತ್ಸೆ'], [/surg/i, 'ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ'],
+];
+export const cleanDept = (name: string) => name.replace(/^Department of /, '');
+export const knFor = (name: string) => KN_NAMES.find(([re]) => re.test(cleanDept(name)))?.[1] ?? '';

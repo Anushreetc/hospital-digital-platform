@@ -4,32 +4,17 @@ import { useHospital } from './HospitalContext';
 import { AppointmentSection } from '../sections/AppointmentSection';
 import { useTimeOfDay } from '../components/LivingBuilding';
 import { HospitalScene } from '../components/HospitalScene';
-import { DoctorsByDepartment } from '../components/DoctorsByDepartment';
-import { ABOUT, MISSION, VISION, IMPACT, LEADERSHIP, PHARMACY, WHATSAPP, WHATSAPP_HELP } from '../content/brochure';
+import { DirectoryBoard } from '../components/DirectoryBoard';
+import { IMPACT, WHATSAPP, WHATSAPP_HELP } from '../content/brochure';
 import './home.css';
 
 const EMERGENCY_TEL = '+918867755541';
 const APPOINTMENT_TEL = '+917411019161';
-
-/** Kannada names for the specialities strip, matched by keyword. */
-const KN: Array<[RegExp, string]> = [
-  [/neuro/i, 'ನರರೋಗ ಚಿಕಿತ್ಸೆ'], [/ortho/i, 'ಮೂಳೆ ಚಿಕಿತ್ಸೆ'], [/gyn|obst/i, 'ಪ್ರಸೂತಿ ಮತ್ತು ಸ್ತ್ರೀರೋಗ'], [/paed|pediat/i, 'ಮಕ್ಕಳ ಚಿಕಿತ್ಸೆ'],
-  [/medicine/i, 'ಸಾಮಾನ್ಯ ವೈದ್ಯಕೀಯ'], [/\bENT\b|ear, nose/i, 'ಕಿವಿ, ಮೂಗು, ಗಂಟಲು'], [/uro/i, 'ಮೂತ್ರಶಾಸ್ತ್ರ'],
-  [/nephro/i, 'ಮೂತ್ರಪಿಂಡ ಚಿಕಿತ್ಸೆ'], [/pulmo/i, 'ಶ್ವಾಸಕೋಶ ಚಿಕಿತ್ಸೆ'], [/derma/i, 'ಚರ್ಮ ಚಿಕಿತ್ಸೆ'],
-  [/dent|maxill/i, 'ದಂತ ಚಿಕಿತ್ಸೆ'], [/surg/i, 'ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ'],
-];
-const knFor = (name: string) => { const n = name.replace(/^Department of /, ''); return KN.find(([re]) => re.test(n))?.[1] ?? ''; };
+const IMPACT_LINE = IMPACT.filter(i => i.label !== 'staff');
 
 export const HomePage: React.FC = () => {
   const time = useTimeOfDay();
-  const { departments, doctors, preselectedDoctorId, handleBookDoctorDirectly } = useHospital();
-
-  const bookWith = (doctorId: string) => {
-    handleBookDoctorDirectly(doctorId);
-    document.getElementById('appointment')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const specs = departments.map(d => ({ id: d.id, en: d.name.replace(/^Department of /, ''), kn: knFor(d.name) }));
+  const { departments, doctors, preselectedDoctorId } = useHospital();
 
   return (
     <div className="wc-home">
@@ -44,130 +29,81 @@ export const HomePage: React.FC = () => {
         </div>
         <p className="scene-where">D'Cross Main Road, Doddaballapur · Open 24×7</p>
         <div className="scene-actions">
-          <a className="wc-btn wc-btn-primary" href="#appointment">Book appointment</a>
+          <a className="wc-btn wc-btn-primary" href="#doctors">Find a doctor</a>
           <a className="scene-er" href={`tel:${EMERGENCY_TEL}`}><span>Emergency 24×7</span><b>88677 55541</b></a>
         </div>
-        <p className="scene-hint">Point at a floor to look inside. Click it to see more.</p>
+        <ul className="scene-impact" aria-label="Lives we have touched">
+          {IMPACT_LINE.map(i => <li key={i.label}><b>{i.value}</b> {i.label}</li>)}
+        </ul>
+        <p className="scene-hint">Point at a floor to look inside. Click it for photos.</p>
       </HospitalScene>
       <div className="scene-phone-actions">
-        <a className="wc-btn wc-btn-primary" href="#appointment">Book appointment</a>
+        <a className="wc-btn wc-btn-primary" href="#doctors">Find a doctor</a>
         <a className="scene-er" href={`tel:${EMERGENCY_TEL}`}><span>Emergency 24×7</span><b>88677 55541</b></a>
       </div>
 
-      {/* 2. Specialities, moving slowly so the whole range is visible without scrolling */}
-      {specs.length > 0 && (
-        <section className="wc-strip" aria-label="Our specialities">
-          <div className="wc-strip-track">
-            {[0, 1].map(copy => (
-              <ul key={copy} aria-hidden={copy === 1}>
-                {specs.map(s => (
-                  <li key={`${copy}-${s.id}`}>
-                    <Link to="/specialities" tabIndex={copy === 1 ? -1 : undefined}>
-                      {s.en}{s.kn && <span className="kn" lang="kn">{s.kn}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 3. About: who we are, in the brochure's words and numbers */}
-      <section className="wc-about" aria-labelledby="wc-about-title">
-        <div className="wc-wrap">
-          <div className="wc-about-main">
-            <h2 id="wc-about-title">World-class healthcare in your neighbourhood</h2>
-            <p className="wc-about-lead">{ABOUT}</p>
-            <div className="wc-about-mv">
-              <div>
-                <h3>Our mission</h3>
-                <ul>{MISSION.map(m => <li key={m}>{m}</li>)}</ul>
-              </div>
-              <div>
-                <h3>Our vision</h3>
-                <ul>{VISION.map(v => <li key={v}>{v}</li>)}</ul>
-              </div>
-            </div>
-          </div>
-          <aside className="wc-impact" aria-label="Lives we have touched">
-            <h3>Lives we have touched</h3>
-            <dl>
-              {IMPACT.map(i => (
-                <div key={i.label}><dt>{i.label}</dt><dd>{i.value}</dd></div>
-              ))}
-            </dl>
-          </aside>
-          <div className="wc-leaders">
-            <h3>Hospital leadership</h3>
-            <ul>
-              {LEADERSHIP.map(l => (
-                <li key={l.name}>
-                  <span className="wc-leader-photo" aria-hidden="true">{l.initials}</span>
-                  <div>
-                    <b>{l.name}</b>
-                    <small>{l.role}</small>
-                    <a href={`tel:${l.tel}`}>{l.phone}</a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Doctors, by department */}
-      <section className="wc-docs" aria-labelledby="wc-doc-title">
+      {/* 2. Departments and doctors: the lobby directory board */}
+      <section className="wc-board" id="doctors" aria-labelledby="wc-doc-title">
         <div className="wc-wrap">
           <div className="wc-head">
             <div>
-              <h2 id="wc-doc-title">Our doctors</h2>
-              <p className="wc-intro">Every specialist at the hospital. Filter by department, then book.</p>
+              <h2 id="wc-doc-title">Find your doctor</h2>
+              <p className="wc-intro">Choose a department on the board to meet its doctor, see the OPD days and book a free time.</p>
             </div>
-            <Link className="wc-btn wc-btn-outline" to="/doctors">All doctors</Link>
           </div>
-          <DoctorsByDepartment departments={departments} doctors={doctors} onBook={bookWith} />
+          <DirectoryBoard departments={departments} doctors={doctors} />
         </div>
       </section>
 
-      {/* 5. Care that reaches home: pharmacy, home care, WhatsApp */}
+      {/* 3. Care that reaches home: pharmacy, WhatsApp, home visits */}
       <section className="wc-beyond" aria-labelledby="wc-beyond-title">
         <div className="wc-wrap">
           <div className="wc-head">
             <div>
               <h2 id="wc-beyond-title">Care beyond the hospital</h2>
-              <p className="wc-intro">Medicines, nursing and tests at your door, and the hospital one message away.</p>
+              <p className="wc-intro">Medicines delivered, nursing at home, and the hospital one message away.</p>
             </div>
           </div>
-          <div className="wc-beyond-grid">
-            <article>
-              <h3>{PHARMACY.name}</h3>
-              <p className="wc-beyond-sub">The hospital pharmacy</p>
-              <ul>{PHARMACY.points.map(p => <li key={p}>{p}</li>)}</ul>
-              <a className="wc-btn wc-btn-outline" href={`tel:${EMERGENCY_TEL}`}>Call to order: 88677 55541</a>
+          <div className="cb-grid">
+            <article className="cb-pharma">
+              <img src="/images/vedh-pharma.webp" alt="The Vedh Pharma counter at the hospital entrance" loading="lazy" />
+              <div className="cb-pharma-text">
+                <h3>Vedh Pharma</h3>
+                <p>Inside the hospital, open 24×7. Free doorstep delivery within 5 km.</p>
+                <a className="wc-link" href={`tel:${EMERGENCY_TEL}`}>Call to order · 88677 55541</a>
+              </div>
+              <span className="cb-tag" aria-label="Up to 10 percent off on medicines above 750 rupees"><small>Up to</small><b>10%</b><small>off above ₹750</small></span>
             </article>
-            <article>
+
+            <article className="cb-wa">
+              <div className="cb-phone" aria-hidden="true">
+                <div className="cb-phone-bar"><span /> We Care Multi Speciality Hospital<small>online</small></div>
+                <p className="cb-bubble">How may I assist you?</p>
+                <ul>{WHATSAPP_HELP.map(w => <li key={w}>{w}</li>)}</ul>
+              </div>
+              <div>
+                <h3>We are one tap away</h3>
+                <p>Book, ask about home care or the pharmacy, or request a callback on WhatsApp.</p>
+                <a className="wc-btn wc-btn-primary" href={WHATSAPP.link} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+              </div>
+            </article>
+
+            <article className="cb-home">
               <h3>Care at home</h3>
-              <p className="wc-beyond-sub">Our team comes to you</p>
-              <ul>
+              <p className="cb-home-sub">Book a home visit</p>
+              <ul className="cb-check">
                 <li>Nursing: dressing, injections, catheter and tracheostomy care</li>
-                <li>Blood, urine and other samples collected from home</li>
-                <li>Physiotherapy at home with a plan made for you</li>
-                <li>Oxygen concentrator, wheelchair, patient cot and more, to rent or buy</li>
+                <li>Blood, urine and other samples collected</li>
+                <li>Physiotherapy with a plan made for you</li>
+                <li>Oxygen concentrator, wheelchair, cot: rent or buy</li>
               </ul>
-              <Link className="wc-btn wc-btn-outline" to="/patient-guide#home-care">All home care services</Link>
-            </article>
-            <article className="wa">
-              <h3>We are one tap away</h3>
-              <p className="wc-beyond-sub">On WhatsApp, {WHATSAPP.label}</p>
-              <ul className="wc-wa-list">{WHATSAPP_HELP.map(w => <li key={w}>{w}</li>)}</ul>
-              <a className="wc-btn wc-btn-primary" href={WHATSAPP.link} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+              <Link className="wc-link" to="/patient-guide#home-care">All home care services</Link>
             </article>
           </div>
         </div>
       </section>
 
-      {/* 6. Booking: the real booking form */}
+      {/* 4. Booking: the real booking form */}
       <div className="wc-book">
         <AppointmentSection
           departments={departments}
@@ -182,7 +118,7 @@ export const HomePage: React.FC = () => {
         />
       </div>
 
-      {/* 7. Visit */}
+      {/* 5. Visit */}
       <section className="wc-visit" aria-labelledby="wc-visit-title">
         <div className="wc-wrap">
           <div>
