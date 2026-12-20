@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TimeOfDay } from './LivingBuilding';
 
@@ -15,13 +16,13 @@ const POS_Y = 0.5;
 
 type Pt = [number, number];
 type Box = [number, number, number, number];
-interface Floor { key: string; title: string; fact: string; poly: Pt[] }
+interface Floor { key: string; title: string; to: string; poly: Pt[] }
 
 /** Glass of each floor, in % of the scene image. */
 const FLOORS: Floor[] = [
-  { key: 'lab', title: 'Laboratory', fact: 'Tests in our own lab · samples collected from home', poly: [[49, 12.3], [88.3, 14.5], [88.3, 37.5], [49, 37.5]] },
-  { key: 'ot', title: 'Operating theatre & wards', fact: '3,000 surgeries done here · 30,000+ admissions', poly: [[48.3, 38.3], [89.5, 39.3], [89.5, 61.5], [48.3, 61]] },
-  { key: 'gf', title: 'Emergency, reception & Vedh Pharma', fact: 'Open 24×7 · free ambulance within 5 km', poly: [[52.5, 65.8], [79.5, 65.8], [79.5, 84], [52.5, 84]] },
+  { key: 'lab', title: 'Laboratory', to: '/specialities#laboratory', poly: [[49, 12.3], [88.3, 14.5], [88.3, 37.5], [49, 37.5]] },
+  { key: 'ot', title: 'Operating theatre and wards', to: '/patient-guide', poly: [[48.3, 38.3], [89.5, 39.3], [89.5, 61.5], [48.3, 61]] },
+  { key: 'gf', title: 'Emergency, reception and Vedh Pharma', to: '/contact', poly: [[52.5, 65.8], [79.5, 65.8], [79.5, 84], [52.5, 84]] },
 ];
 
 /** Trees that rustle, and the open sky where clouds drift / stars twinkle, in % of the scene. */
@@ -84,33 +85,14 @@ export const HospitalScene: React.FC<{ time: TimeOfDay; children: React.ReactNod
   };
   const take = (n: number) => { setAuto(false); setFloor(n); };
 
-  const f = floor >= 0 ? FLOORS[floor] : null;
-  // The label sits inside the floor's own glass, at its lower-left corner, so it always belongs to that floor.
-  const phone = size.w <= PHONE_MAX;
-  const labelRef = useRef<HTMLDivElement>(null);
-  const [labelBox, setLabelBox] = useState<{ right: number; mid: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = labelRef.current, host = ref.current;
-    if (!el || !host) { setLabelBox(null); return; }
-    const a = el.getBoundingClientRect(), b = host.getBoundingClientRect();
-    setLabelBox({ right: a.right - b.left, mid: a.top - b.top + a.height / 2 });
-  }, [floor, size.w, size.h]);
-  let label: React.CSSProperties | null = null;
-  if (phone) {
-    // Phones: one caption just under the photo, so it never covers the building.
-    label = { left: 16, right: 16, top: size.h + 12, transform: 'none', maxWidth: 'none', width: 'auto' };
-  } else if (f) {
-    // Desktop: the caption stands in the open space at the lower left, clear of the rooms,
-    // and a thin line points to the floor it describes.
-    label = { left: Math.max(28, (size.w - 1240) / 2), bottom: 84, top: 'auto', transform: 'none', width: 280, maxWidth: 280 };
-  }
-  // Where the pointer line ends: the middle of the floor's left edge.
-  let lead: { x1: number; y1: number; x2: number; y2: number } | null = null;
-  if (f && !phone && labelBox) {
-    const xs = f.poly.map(p => p[0]), ys = f.poly.map(p => p[1]);
-    const end = px(Math.min(...xs) + 1.5, (Math.min(...ys) + Math.max(...ys)) / 2);
-    lead = { x1: labelBox.right, y1: labelBox.mid, x2: end.x, y2: end.y };
-  }
+  // Hover (mouse) or focus shows a floor; a click opens its page. On touch, the first tap shows the floor
+  // and a second tap on the same floor opens it.
+  const lastPointer = useRef<string>('mouse');
+  const navigate = useNavigate();
+  const open = (n: number) => {
+    if (lastPointer.current === 'touch' && floor !== n) { take(n); return; }
+    navigate(FLOORS[n].to);
+  };
 
   return (
     <section className={`scene t-${time}`} aria-label="We Care Hospital">
@@ -152,33 +134,18 @@ export const HospitalScene: React.FC<{ time: TimeOfDay; children: React.ReactNod
         {FLOORS.map((fl, n) => {
           const xs = fl.poly.map(p => p[0]), ys = fl.poly.map(p => p[1]);
           return (
-            <button key={fl.key} type="button" className="scene-zone" aria-label={`Look inside: ${fl.title}`} aria-pressed={n === floor}
+            <button key={fl.key} type="button" className="scene-zone" aria-label={`${fl.title}: open details`} aria-pressed={n === floor}
               style={box([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)])}
               onPointerEnter={e => { if (e.pointerType === 'mouse') { setHeld(true); setFloor(n); } }}
               onPointerLeave={e => { if (e.pointerType === 'mouse') setHeld(false); }}
-              onFocus={() => take(n)} onClick={() => take(n)} />
+              onPointerDown={e => { lastPointer.current = e.pointerType; }}
+              onFocus={() => { if (lastPointer.current !== 'touch') take(n); }}
+              onClick={() => open(n)} />
           );
         })}
 
-        {lead && (
-          <svg className="scene-lead" width={size.w} height={size.h} aria-hidden="true">
-            <line x1={lead.x1} y1={lead.y1} x2={lead.x2} y2={lead.y2} />
-            <circle cx={lead.x2} cy={lead.y2} r="5" />
-          </svg>
-        )}
-        {f && label && (
-          <div className="scene-label" ref={labelRef} style={label} aria-live="polite">
-            <b key={f.key}>{f.title}</b>
-            <span>{f.fact}</span>
-          </div>
-        )}
-        {!f && phone && label && (
-          <div className="scene-label is-hint" style={label}>
-            <b>Look inside</b>
-            <span>Tap a floor of the building to see the rooms inside.</span>
-          </div>
-        )}
       </div>
+      <p className="scene-phone-hint">Tap a floor to look inside. Tap it again to see more.</p>
       <div className="scene-shade" aria-hidden="true" />
       <div className="scene-content">{children}</div>
     </section>

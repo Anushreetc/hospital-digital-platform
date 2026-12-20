@@ -28,7 +28,7 @@ export const UnifiedVoiceAgent: React.FC = () => {
       {!isOpen && (
         <button
           onClick={open}
-          className="fixed bottom-5 right-5 z-40 bg-[#2c6657] hover:bg-[#224f43] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-md active:scale-95 transition-all flex items-center gap-3 border-2 border-[#f1f4ef] cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 bg-[#2b5d8c] hover:bg-[#224b72] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-md active:scale-95 transition-all flex items-center gap-3 border-2 border-[#eff1f4] cursor-pointer"
           aria-label="Call hospital reception"
         >
           <div className="relative flex items-center justify-center">

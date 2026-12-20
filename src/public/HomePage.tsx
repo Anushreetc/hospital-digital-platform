@@ -47,7 +47,7 @@ export const HomePage: React.FC = () => {
           <a className="wc-btn wc-btn-primary" href="#appointment">Book appointment</a>
           <a className="scene-er" href={`tel:${EMERGENCY_TEL}`}><span>Emergency 24×7</span><b>88677 55541</b></a>
         </div>
-        <p className="scene-hint">Point at the building to look inside.</p>
+        <p className="scene-hint">Point at a floor to look inside. Click it to see more.</p>
       </HospitalScene>
       <div className="scene-phone-actions">
         <a className="wc-btn wc-btn-primary" href="#appointment">Book appointment</a>
@@ -176,7 +176,7 @@ export const HomePage: React.FC = () => {
           heading={
             <div className="wc-book-head">
               <h2>Book an appointment</h2>
-              <p className="wc-intro">Choose a doctor, date and time. Reception confirms your visit. You can also call <a className="wc-link" href={`tel:${APPOINTMENT_TEL}`}>74110 19161</a>.</p>
+              <p className="wc-intro">Choose a doctor, date and time. Reception confirms your visit. You can also call <a className="wc-link" href={`tel:${APPOINTMENT_TEL}`}>74110 19161</a>. Already booked? <Link className="wc-link" to="/track">Track my booking</Link>.</p>
             </div>
           }
         />

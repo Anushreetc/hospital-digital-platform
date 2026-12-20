@@ -181,11 +181,15 @@ export const AppointmentSection: React.FC<Props> = ({
               <div className="flex justify-between"><span>OPD Token Number:</span> <span className="font-bold text-slate-900">{createdAppointment.tokenNumber}</span></div>
               <div className="flex justify-between"><span>Booking Status:</span> <span className="font-bold text-blue-600">{createdAppointment.status === 'CONFIRMED' ? 'CONFIRMED' : 'AWAITING CONFIRMATION'}</span></div>
             </div>
-            {createdAppointment.status !== 'CONFIRMED' && (
-              <p className="text-xs text-slate-600">
-                Our front desk will call you on this number to confirm. <Link to="/login" className="font-bold text-blue-600 hover:underline">Log in with this mobile number</Link> to track your bookings.
+            <div className="track-save">
+              <p>
+                <strong>Save your booking number {createdAppointment.code}</strong> (take a screenshot).
+                {createdAppointment.status !== 'CONFIRMED' && ' Our front desk will call you on this number to confirm.'}
               </p>
-            )}
+              <Link to={`/track?code=${encodeURIComponent(createdAppointment.code ?? "")}`} className="track-save-link">
+                Track this booking
+              </Link>
+            </div>
 
             <button
               onClick={() => setCreatedAppointment(null)}

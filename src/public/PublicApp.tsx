@@ -11,6 +11,7 @@ import { SpecialitiesPage } from './SpecialitiesPage';
 import { PatientGuidePage } from './PatientGuidePage';
 import { ContactPage } from './ContactPage';
 import { AppointmentPage } from './AppointmentPage';
+import { TrackPage } from './TrackPage';
 import { PatientLoginPage } from './PatientLoginPage';
 import { PatientPortalPage } from './PatientPortalPage';
 
@@ -28,6 +29,7 @@ export const PublicApp: React.FC = () => (
         <Route path="/patient-guide" element={<PatientGuidePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/appointment" element={<AppointmentPage />} />
+        <Route path="/track" element={<TrackPage />} />
       </Route>
 
       {/* Staff and patient portal routes */}

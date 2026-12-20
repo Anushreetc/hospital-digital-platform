@@ -69,6 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ hospitalInfo, signedIn, onNaviga
             <details className="site-more">
               <summary>More <ChevronDown size={16} aria-hidden="true" /></summary>
               <div>
+                <Link to="/track">Track my booking</Link>
                 <Link to="/patient-guide#packages">Health check packages</Link>
                 <Link to={signedIn ? '/my' : '/login'}>{signedIn ? 'My appointments' : 'Patient login'}</Link>
               </div>

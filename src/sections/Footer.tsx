@@ -10,7 +10,7 @@ interface Props {
 
 export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
   return (
-    <footer className="bg-[#1f2b26] text-slate-300 text-sm border-t border-[#33443c]">
+    <footer className="bg-[#1e252c] text-slate-300 text-sm border-t border-[#323b45]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
           {/* Col 1: Brand & Contact */}
@@ -71,6 +71,9 @@ export const Footer: React.FC<Props> = ({ hospitalInfo }) => {
             <ul className="space-y-2 text-slate-300">
               <li>
                 <Link to="/appointment" className="hover:text-blue-400 transition-colors py-1 inline-block">Book an Appointment</Link>
+              </li>
+              <li>
+                <Link to="/track" className="hover:text-blue-400 transition-colors py-1 inline-block">Track my booking</Link>
               </li>
               <li>
                 <Link to="/login" className="hover:text-blue-400 transition-colors py-1 inline-block">Patient Login</Link>

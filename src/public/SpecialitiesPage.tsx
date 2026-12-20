@@ -149,7 +149,7 @@ export const SpecialitiesPage: React.FC = () => {
             <a className="font-semibold text-blue-700 underline" href={`tel:${PHONES.appointments.tel}`}>{PHONES.appointments.label}</a> to see a specialist.</p>
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {MORE_SERVICES.map(m => (
-              <div key={m.name} className="bg-white rounded-2xl border border-slate-200 p-5">
+              <div key={m.name} id={m.name.toLowerCase().split(/[^a-z]+/)[0]} className="bg-white rounded-2xl border border-slate-200 p-5 scroll-mt-28">
                 <h3 className="text-lg font-bold text-slate-900">{m.name}</h3>
                 <p className="mt-1 text-slate-600 text-base leading-relaxed">{m.text}</p>
               </div>
