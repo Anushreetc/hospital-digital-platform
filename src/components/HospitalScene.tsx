@@ -145,7 +145,9 @@ export const HospitalScene: React.FC<{ time: TimeOfDay; children: React.ReactNod
         })}
 
       </div>
-      <p className="scene-phone-hint">Tap a floor to look inside, tap again for photos.</p>
+      {/* Phones: a tall version of the same photo (building full width, its own sky above for the text). */}
+      <img key={`tall-${time}`} className="scene-tall" src={`/images/scene/${time}-tall-sm.webp`}
+        srcSet={`/images/scene/${time}-tall-sm.webp 720w, /images/scene/${time}-tall.webp 1200w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" />
       <div className="scene-shade" aria-hidden="true" />
       <div className="scene-content">{children}</div>
     </section>

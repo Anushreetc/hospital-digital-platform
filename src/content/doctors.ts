@@ -19,7 +19,7 @@ export const dayOf = (iso: string) => new Date(`${iso}T00:00:00`).getDay();
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-const clock = (t: string) => {
+export const clock = (t: string) => {
   const [h, m] = t.split(':').map(Number);
   const hh = ((h + 11) % 12) + 1;
   return `${hh}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`;

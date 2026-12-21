@@ -4,10 +4,10 @@
    Homepage-only styles stay in home.css; this file never restyles the hero.
    ===================================================================== */
 :root{
-  --c-white:#ffffff; --c-ivory:#faf8f4; --c-ivory-2:#f4f0e8;
-  --c-ink:#281e35; --c-body:#303039; --c-muted:#53505c;
-  --c-teal:#0b5f6b; --c-teal-hover:#084a53; --c-teal-tint:#e8f3f2; --c-teal-line:#9cc6c2;
-  --c-line:#ded9e2; --c-field:#8a8494;
+  --c-white:#ffffff; --c-ivory:#eef3f9; --c-ivory-2:#e3ebf4;
+  --c-ink:#0f2a4a; --c-body:#2b3a4a; --c-muted:#526274;
+  --c-teal:#1a5fb4; --c-teal-hover:#154c91; --c-teal-tint:#eaf2fb; --c-teal-line:#a9c4e6;
+  --c-line:#d6e0eb; --c-field:#7d8fa3;
   --c-red:#af201d; --c-red-tint:#fbeceb; --c-green:#17643b; --c-green-tint:#e7f2ec;
   --f-serif:"Newsreader",Georgia,"Times New Roman",serif;
   --f-ui:"Manrope","Inter",system-ui,sans-serif;
@@ -22,7 +22,7 @@
 /* ---------- header ---------- */
 .hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--c-line);font-family:var(--f-ui);transition:background var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast)}
 .hd.hd-over{position:fixed;left:0;right:0}
-.hd.hd-clear{background:linear-gradient(180deg,rgba(10,16,22,.7),rgba(10,16,22,0));border-bottom-color:transparent}
+.hd.hd-clear{background:transparent;border-bottom-color:rgba(255,255,255,.12)}
 .hd-row{max-width:1360px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:22px}
 .hd-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--c-ink);flex:none}
 .hd-logo img{height:46px;width:auto}
@@ -49,7 +49,8 @@
 .hd-burger{display:none;margin-left:auto;width:46px;height:46px;border:0;background:none;color:var(--c-ink);align-items:center;justify-content:center;cursor:pointer}
 /* over the homepage photo */
 .hd-clear .hd-logo,.hd-clear .hd-nav>a,.hd-clear .hd-group>button,.hd-clear .hd-burger{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.hd-clear .hd-logo span{opacity:0}
+.hd-clear .hd-book{background:#fff;color:var(--c-ink)}
+.hd-clear .hd-book:hover{background:#e6eef8}
 .hd-clear .hd-logo small,.hd-clear .hd-er small{color:#e4ebf0}
 .hd-clear .hd-er{color:#ffd0ca;border-left-color:rgba(255,255,255,.3);text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .hd-clear .hd-nav>a.on,.hd-clear .hd-group>button.on{color:#fff;border-bottom-color:#fff}
@@ -66,10 +67,6 @@
 @media(max-width:1060px){
   .hd-nav,.hd-book{display:none}
   .hd-burger{display:inline-flex}
-  .hd.hd-over{position:sticky}
-  .hd.hd-clear{background:#fff;border-bottom-color:var(--c-line)}
-  .hd-clear .hd-logo,.hd-clear .hd-burger{color:var(--c-ink);text-shadow:none}
-  .hd-clear .hd-logo span{opacity:1}
   .hd-row{padding:8px 16px}
   .hd-logo img{height:40px}
 }

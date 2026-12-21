@@ -49,7 +49,8 @@ export const Navbar: React.FC<NavbarProps> = ({ hospitalInfo, signedIn, onNaviga
   const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
   const ref = useRef<HTMLElement>(null);
-  const overlay = pathname === '/';
+  /** Pages whose top is a dark photo of the hospital: the header sits on it, transparent. */
+  const overlay = pathname === '/' || /^\/doctors\/[^/]+$/.test(pathname);
   const tel = hospitalInfo.emergencyPhone.replace(/[^\d+]/g, '');
   const telShort = hospitalInfo.emergencyPhone.replace(/^\+91\s*/, '');
 
@@ -110,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ hospitalInfo, signedIn, onNaviga
           <a className="hd-er" href={`tel:${tel}`} aria-label={`Emergency, 24 hours: ${telShort}`}>
             <Phone size={17} aria-hidden="true" /><span><small>Emergency 24×7</small>{telShort}</span>
           </a>
-          <Link to="/appointment" className="hd-book" onClick={book}>Request appointment</Link>
+          <Link to="/appointment" className="hd-book" onClick={book}>Book appointment</Link>
           <button type="button" className="hd-burger" aria-label={drawer ? 'Close menu' : 'Open menu'} aria-expanded={drawer} onClick={() => setDrawer(d => !d)}>
             {drawer ? <X /> : <Menu />}
           </button>

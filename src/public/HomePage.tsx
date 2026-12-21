@@ -6,11 +6,13 @@ import { useTimeOfDay } from '../components/LivingBuilding';
 import { HospitalScene } from '../components/HospitalScene';
 import { DirectoryBoard } from '../components/DirectoryBoard';
 import { IMPACT, WHATSAPP, WHATSAPP_HELP } from '../content/brochure';
+import { Clock3, Scissors, BedDouble, Bike, Phone } from 'lucide-react';
 import './home.css';
 
 const EMERGENCY_TEL = '+918867755541';
 const APPOINTMENT_TEL = '+917411019161';
-const IMPACT_LINE = IMPACT.filter(i => i.label !== 'staff');
+const SURGERIES = IMPACT.find(i => i.label === 'surgeries')?.value ?? '3,000';
+const ADMISSIONS = IMPACT.find(i => i.label === 'admissions')?.value ?? '30,000+';
 
 export const HomePage: React.FC = () => {
   const time = useTimeOfDay();
@@ -18,29 +20,24 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="wc-home">
-      {/* 1. Hero: the hospital's own street, at the real time of day */}
+      {/* 1. Hero: the hospital's own building, at the real time of day */}
       <HospitalScene time={time}>
-        <div className="scene-brand">
-          <div>
-            <p className="kn" lang="kn">ವಿ ಕೇರ್ ಮಲ್ಟಿ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆ ಮತ್ತು ಐಸಿಯು</p>
-            <h1 id="wc-title">We Care<span>Multi Speciality Hospital &amp; ICU</span></h1>
-            <p className="scene-tag">Because life matters · <span className="kn" lang="kn">ಏಕೆಂದರೆ ಜೀವ ಮುಖ್ಯ</span></p>
+        <div className="hero-copy">
+          <p className="hero-kn kn" lang="kn">ವಿ ಕೇರ್ ಮಲ್ಟಿ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆ ಮತ್ತು ಐಸಿಯು</p>
+          <h1 id="wc-title" className="hero-title">Specialist care,<br />close to home.</h1>
+          <p className="hero-sub">{departments.length ? `${departments.length} specialities` : 'Specialist doctors'}, a 24×7 ICU and emergency, all in one building.</p>
+          <div className="hero-actions">
+            <Link className="hero-btn hero-btn-primary" to="/doctors">Find a doctor</Link>
+            <a className="hero-btn hero-btn-ghost" href={`tel:${EMERGENCY_TEL}`} aria-label="Call emergency, 88677 55541"><Phone className="hero-sm" size={18} aria-hidden="true" /><span className="hero-lg">Call emergency</span><span className="hero-sm">Emergency</span></a>
           </div>
         </div>
-        <p className="scene-where">D'Cross Main Road, Doddaballapur · Open 24×7</p>
-        <div className="scene-actions">
-          <a className="wc-btn wc-btn-primary" href="#doctors">Find a doctor</a>
-          <a className="scene-er" href={`tel:${EMERGENCY_TEL}`}><span>Emergency 24×7</span><b>88677 55541</b></a>
-        </div>
-        <ul className="scene-impact" aria-label="Lives we have touched">
-          {IMPACT_LINE.map(i => <li key={i.label}><b>{i.value}</b> {i.label}</li>)}
+        <ul className="hero-facts" aria-label="At We Care">
+          <li><Clock3 size={24} aria-hidden="true" /><span><b>24×7</b> Emergency &amp; ICU</span></li>
+          <li><Scissors size={24} aria-hidden="true" /><span><b>{SURGERIES}</b> surgeries</span></li>
+          <li><BedDouble size={24} aria-hidden="true" /><span><b>{ADMISSIONS}</b> admissions</span></li>
+          <li><Bike size={24} aria-hidden="true" /><span><b>24×7</b> pharmacy · free delivery within 5 km</span></li>
         </ul>
-        <p className="scene-hint">Point at a floor to look inside. Click it for photos.</p>
       </HospitalScene>
-      <div className="scene-phone-actions">
-        <a className="wc-btn wc-btn-primary" href="#doctors">Find a doctor</a>
-        <a className="scene-er" href={`tel:${EMERGENCY_TEL}`}><span>Emergency 24×7</span><b>88677 55541</b></a>
-      </div>
 
       {/* 2. Departments and doctors: the lobby directory board */}
       <section className="wc-board" id="doctors" aria-labelledby="wc-doc-title">
