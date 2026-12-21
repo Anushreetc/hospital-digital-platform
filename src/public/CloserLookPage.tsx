@@ -105,48 +105,54 @@ export const CloserLookPage: React.FC = () => {
   const shown = view ? PARTS[view.part].photos[view.photo] : null;
 
   return (
-    <div className="cl">
-      <header className="cl-band">
-        <div className="cl-wrap">
-          <h1>A closer look at your hospital</h1>
-          <p>Real photographs from inside We Care: the laboratory, operating theatre, emergency, reception and pharmacy.</p>
-          <nav className="cl-floors" aria-label="Floors">
+    <div className="pg cl2">
+      <header className="pg-hero">
+        <div className="pg-wrap">
+          <nav className="pg-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span>Discover We Care</nav>
+          <div className="pg-hero-row">
+            <div>
+              <h1>A closer look at your hospital</h1>
+              <p>Real photographs from inside We Care: the laboratory, operating theatre, emergency, reception and pharmacy.</p>
+            </div>
+          </div>
+          <nav className="cl2-tabs" aria-label="Parts of the hospital">
             {PARTS.map(p => <a key={p.id} href={`#${p.id}`}>{p.title.split(' and ')[0].split(',')[0]}</a>)}
           </nav>
         </div>
       </header>
 
-      {PARTS.map((p, pi) => (
-        <section key={p.id} id={p.id} className="cl-part" aria-labelledby={`${p.id}-t`}>
-          <button type="button" className="cl-hero" onClick={() => setView({ part: pi, photo: 0 })} aria-label={`View photos: ${p.title}`}>
-            <img src={p.photos[0].src} alt={p.photos[0].caption} loading={pi ? 'lazy' : 'eager'} />
-            <span className="cl-hero-text">
-              <b id={`${p.id}-t`}>{p.title}</b>
-              <span>{p.facts.join(' · ')}</span>
-            </span>
-          </button>
-
-          <div className="cl-wrap cl-grid">
-
-            <div className="cl-body">{p.body}</div>
-
-            <div className="cl-thumbs">
-              {p.photos.map((ph, i) => (
-                <button key={ph.src} type="button" onClick={() => setView({ part: pi, photo: i })} aria-label={`View photo: ${ph.caption}`}>
-                  <img src={ph.src} alt="" loading="lazy" />
-                  <span>{ph.caption}</span>
-                </button>
-              ))}
+      <div className="pg-wrap pg-body">
+        {PARTS.map((p, pi) => (
+          <section key={p.id} id={p.id} className="cl2-part" aria-labelledby={`${p.id}-t`}>
+            <div className="cl2-gallery">
+              <button type="button" className="cl2-main" onClick={() => setView({ part: pi, photo: 0 })} aria-label={`View photos: ${p.title}`}>
+                <img src={p.photos[0].src} alt={p.photos[0].caption} loading={pi ? 'lazy' : 'eager'} />
+                <span className="cl2-count">{p.photos.length} photos</span>
+              </button>
+              {p.photos.length > 1 && (
+                <div className="cl2-thumbs">
+                  {p.photos.slice(1).map((ph, i) => (
+                    <button key={ph.src} type="button" onClick={() => setView({ part: pi, photo: i + 1 })} aria-label={`View photo: ${ph.caption}`}>
+                      <img src={ph.src} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="cl2-text">
+              <h2 id={`${p.id}-t`}>{p.title}</h2>
+              <ul className="cl2-facts">{p.facts.map(f => <li key={f}>{f}</li>)}</ul>
+              <div className="cl-body">{p.body}</div>
               {p.video && (
-                <figure className="cl-video">
+                <figure className="cl2-video">
                   <video controls muted playsInline preload="none" poster={p.video.poster} src={p.video.src} />
                   <figcaption>{p.video.caption}</figcaption>
                 </figure>
               )}
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        ))}
+      </div>
 
       {view && shown && (
         <div className="cl-viewer" role="dialog" aria-modal="true" aria-label={shown.caption} onClick={() => setView(null)}>

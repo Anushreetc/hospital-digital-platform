@@ -9,6 +9,7 @@ import { ScrollToTop } from '../components/ScrollToTop';
 import { useHospital } from './HospitalContext';
 import './patient.css';
 import './site.css';
+import './pages.css';
 
 export const PublicLayout: React.FC = () => {
   const { session, profile } = useAuth();

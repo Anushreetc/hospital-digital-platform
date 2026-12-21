@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, ChevronDown } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { useHospital } from './HospitalContext';
 import { MedArt } from '../components/MedArt';
 import { PHONES } from '../content/brochure';
@@ -24,136 +24,91 @@ const amenityIcon = (f: string) => {
   return <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{path}</svg>;
 };
 
-/** Rooms & admission: one room at a time, with its real description, amenities and daily charge. */
+/** Rooms & admission: the three room types side by side, the ICU apart, then planning and visiting. */
 export const RoomsPage: React.FC = () => {
   const { hospitalInfo } = useHospital();
   const rooms: Room[] = [...((hospitalInfo as any).roomTariffs ?? [])].sort((a, b) => rank(a) - rank(b));
   const stays = rooms.filter(r => !isIcu(r));
   const icu = rooms.find(isIcu);
-  const [i, setI] = useState(0);
-  const [compare, setCompare] = useState(false);
-  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const vh = (hospitalInfo as any).visitingHours;
   useEffect(() => { document.title = 'Rooms & admission | We Care Hospital, Doddaballapur'; }, []);
 
-  const room = stays[Math.min(i, stays.length - 1)];
-  const key = (e: React.KeyboardEvent, n: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const next = (n + (e.key === 'ArrowRight' ? 1 : stays.length - 1)) % stays.length;
-    setI(next); tabs.current[next]?.focus();
-  };
-  const has = (r: Room, re: RegExp) => r.features.some(f => re.test(f));
-  const vh = (hospitalInfo as any).visitingHours;
-
   return (
-    <div className="ws rm">
-      <nav className="ws-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/patient-guide">Patient guide</Link><span>/</span>Rooms</nav>
-      <div className="ws-wrap">
-        <header className="ws-intro rm-intro">
-          <h1>Rooms &amp; Admission</h1>
-          <p className="rm-links"><Link className="ws-link" to="/patient-guide">Insurance and cashless</Link>{vh && <a className="ws-link" href="#visiting">Visiting hours</a>}</p>
-        </header>
-
-        {room && (
-          <>
-            <div className="rm-tabs" role="tablist" aria-label="Room type">
-              {stays.map((r, n) => (
-                <button key={r.category} ref={el => { tabs.current[n] = el; }} type="button" role="tab" id={`rm-tab-${n}`} aria-controls="rm-panel"
-                  aria-selected={n === i} tabIndex={n === i ? 0 : -1} onClick={() => setI(n)} onKeyDown={e => key(e, n)}>{short(r.category)}</button>
-              ))}
-              {icu && <a href="#icu" className="rm-tab-icu">Intensive care</a>}
+    <div className="pg">
+      <header className="pg-hero">
+        <div className="pg-wrap">
+          <nav className="pg-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/patient-guide">Patient guide</Link><span>/</span>Rooms</nav>
+          <div className="pg-hero-row">
+            <div>
+              <h1>Rooms &amp; admission</h1>
+              <p>Three room types for your stay, a 24×7 intensive care unit, and an admission desk to help you choose.</p>
             </div>
-
-            <section className="rm-feature" id="rm-panel" role="tabpanel" aria-labelledby={`rm-tab-${i}`} key={room.category}>
-              <figure className="rm-photo">
-                <div className="rm-photo-empty">
-                  <MedArt name="bed" size={88} />
-                  <p>Photos of the {short(room.category).toLowerCase()} are being taken.</p>
-                  <small>Ask reception to see the room before admission.</small>
-                </div>
-              </figure>
-              <div className="rm-info">
-                <p className="ws-label">Inpatient care</p>
-                <h2 className="ws-serif">{short(room.category)}</h2>
-                <p className="rm-desc">{room.description}</p>
-                <ul className="rm-amenities">
-                  {room.features.map(f => <li key={f}>{amenityIcon(f)}<span>{f.replace(/\s*\(AC\)/, '')}</span></li>)}
-                </ul>
-                {room.pricePerDay ? (
-                  <p className="rm-price"><b>{rupees(room.pricePerDay)}</b> per day <small>Room charge only. Treatment, medicines and tests are billed separately.</small></p>
-                ) : null}
-                <div className="rm-actions">
-                  <a className="ws-btn ws-btn-primary" href={`tel:${PHONES.appointments.tel}`}><Phone size={18} aria-hidden="true" /> Call the admission desk</a>
-                </div>
-                <p className="rm-note">Availability is confirmed by the admission desk.</p>
-              </div>
-            </section>
-          </>
-        )}
-      </div>
-
-      <section className="rm-plan" aria-labelledby="plan-t">
-        <div className="ws-wrap rm-plan-row">
-          <h2 id="plan-t" className="ws-serif">Planning your admission?</h2>
-          <div className="rm-plan-links">
-            <Link className="ws-link" to="/patient-guide">Admission steps and documents</Link>
-            <Link className="ws-link" to="/patient-guide">Insurance and cashless</Link>
-            <a className="ws-link" href={`tel:${PHONES.appointments.tel}`}>Admission desk: {PHONES.appointments.label}</a>
+            <div className="pg-hero-actions">
+              <a className="pg-btn" href={`tel:${PHONES.appointments.tel}`}><Phone size={18} aria-hidden="true" /> Admission desk {PHONES.appointments.label}</a>
+              <Link className="pg-btn pg-btn-ghost" to="/patient-guide">Insurance &amp; cashless</Link>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      <div className="ws-wrap">
-        {icu && (
-          <section className="rm-icu" id="icu" aria-labelledby="icu-t">
-            <div>
-              <p className="ws-label">Critical care</p>
-              <h2 id="icu-t" className="ws-serif">Intensive care unit</h2>
-              <p>{icu.description} Admission to the ICU is decided by our doctors, not booked like a room.</p>
-              <ul className="rm-amenities">{icu.features.map(f => <li key={f}>{amenityIcon(f)}<span>{f.replace(/\s*\(AC\)/, '')}</span></li>)}</ul>
-              {icu.pricePerDay ? <p className="rm-price"><b>{rupees(icu.pricePerDay)}</b> per day <small>Bed charge only.</small></p> : null}
-            </div>
-            <div className="rm-icu-side">
-              <a className="ws-btn ws-btn-er" href={`tel:${PHONES.emergency.tel}`}><Phone size={18} aria-hidden="true" /> Emergency {PHONES.emergency.label}</a>
-              {vh?.icu && <p>ICU visiting: <b>{vh.icu}</b></p>}
-              <Link className="ws-link" to="/a-closer-look#theatre">See the theatre and ICU</Link>
-            </div>
-          </section>
-        )}
-
-        {stays.length > 1 && (
-          <section className="rm-compare">
-            <button type="button" aria-expanded={compare} onClick={() => setCompare(c => !c)} className="rm-compare-toggle">
-              Compare rooms <ChevronDown size={20} aria-hidden="true" />
-            </button>
-            {compare && (
-              <div className="rm-table-wrap">
-                <table className="rm-table">
-                  <thead><tr><th scope="col"><span className="sr-only">Feature</span></th>{stays.map(r => <th key={r.category} scope="col">{short(r.category)}</th>)}</tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Air conditioning</th>{stays.map(r => <td key={r.category}>{has(r, /air|ac\b/i) ? 'Yes' : 'No'}</td>)}</tr>
-                    <tr><th scope="row">Private bathroom</th>{stays.map(r => <td key={r.category}>{has(r, /private.*bath/i) ? 'Yes' : has(r, /shared/i) ? 'Shared' : '—'}</td>)}</tr>
-                    <tr><th scope="row">Attendant bed</th>{stays.map(r => <td key={r.category}>{has(r, /attendant/i) ? 'Yes' : 'No'}</td>)}</tr>
-                    <tr><th scope="row">Daily room charge</th>{stays.map(r => <td key={r.category}>{rupees(r.pricePerDay) || 'Call'}</td>)}</tr>
-                  </tbody>
-                </table>
+      <div className="pg-wrap pg-body">
+        <h2 className="pg-h2">Choose a room</h2>
+        <ul className="rm2-grid">
+          {stays.map(r => (
+            <li key={r.category} className="rm2-card">
+              <div className="rm2-head">
+                <span className="rm2-icon"><MedArt name="bed" size={40} /></span>
+                <h3>{short(r.category)}</h3>
+                <p>{r.description}</p>
               </div>
-            )}
+              {r.pricePerDay ? <p className="rm2-price"><b>{rupees(r.pricePerDay)}</b><span>per day</span></p> : null}
+              <ul className="rm2-feat">
+                {r.features.map(f => <li key={f}>{amenityIcon(f)}<span>{f.replace(/\s*\(AC\)/, '')}</span></li>)}
+              </ul>
+              <a className="rm2-call" href={`tel:${PHONES.appointments.tel}`}><Phone size={17} aria-hidden="true" /> Ask about availability</a>
+            </li>
+          ))}
+        </ul>
+        <p className="pg-note">Room charge only. Treatment, medicines and tests are billed separately. Availability is confirmed by the admission desk.</p>
+
+        {icu && (
+          <section className="rm2-icu" id="icu" aria-labelledby="icu-t">
+            <div>
+              <p className="rm2-kicker">Critical care</p>
+              <h2 id="icu-t">Intensive care unit</h2>
+              <p>{icu.description} Admission to the ICU is decided by our doctors, not booked like a room.</p>
+              <ul className="rm2-feat rm2-feat-dark">{icu.features.map(f => <li key={f}>{amenityIcon(f)}<span>{f.replace(/\s*\(AC\)/, '')}</span></li>)}</ul>
+            </div>
+            <div className="rm2-icu-side">
+              {icu.pricePerDay ? <p className="rm2-price"><b>{rupees(icu.pricePerDay)}</b><span>per day, bed charge only</span></p> : null}
+              {vh?.icu && <p>ICU visiting: <b>{vh.icu}</b></p>}
+              <a className="pg-btn pg-btn-er" href={`tel:${PHONES.emergency.tel}`}><Phone size={18} aria-hidden="true" /> Emergency {PHONES.emergency.label}</a>
+              <Link className="rm2-link" to="/a-closer-look#theatre">See the theatre and ICU</Link>
+            </div>
           </section>
         )}
 
-        {vh && (
-          <section className="rm-visit" id="visiting" aria-labelledby="vh-t">
-            <h2 id="vh-t" className="ws-serif">Visiting hours</h2>
-            <table className="rm-table">
-              <tbody>
-                {vh.general && <tr><th scope="row">Wards and rooms</th><td>{vh.general}</td></tr>}
-                {vh.icu && <tr><th scope="row">Intensive care</th><td>{vh.icu}</td></tr>}
-                {vh.maxVisitors && <tr><th scope="row">Visitors per patient</th><td>Up to {vh.maxVisitors} at a time</td></tr>}
-              </tbody>
-            </table>
-            {Array.isArray(vh.restrictions) && <ul className="rm-rules">{vh.restrictions.map((r: string) => <li key={r}>{r}</li>)}</ul>}
+        <div className="rm2-pair">
+          <section className="pg-card" aria-labelledby="plan-t">
+            <h2 id="plan-t">Planning your admission</h2>
+            <ol className="rm2-steps">
+              <li><b>Call the admission desk</b><span>{PHONES.appointments.label}: we check availability and explain the charges.</span></li>
+              <li><b>Bring your documents</b><span>ID proof, earlier reports and your insurance card, if you have one.</span></li>
+              <li><b>Cashless insurance</b><span>The insurance desk helps with pre-authorisation. <Link to="/patient-guide">Read more</Link></span></li>
+            </ol>
           </section>
-        )}
+          {vh && (
+            <section className="pg-card" id="visiting" aria-labelledby="vh-t">
+              <h2 id="vh-t">Visiting hours</h2>
+              <dl className="rm2-hours">
+                {vh.general && <div><dt>Wards and rooms</dt><dd>{vh.general}</dd></div>}
+                {vh.icu && <div><dt>Intensive care</dt><dd>{vh.icu}</dd></div>}
+                {vh.maxVisitors && <div><dt>Visitors per patient</dt><dd>Up to {vh.maxVisitors} at a time</dd></div>}
+              </dl>
+              {Array.isArray(vh.restrictions) && <ul className="rm2-rules">{vh.restrictions.map((r: string) => <li key={r}>{r}</li>)}</ul>}
+            </section>
+          )}
+        </div>
       </div>
     </div>
   );

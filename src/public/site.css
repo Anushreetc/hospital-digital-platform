@@ -100,7 +100,7 @@
 .ws{background:#fff;color:var(--c-body);font-family:var(--f-body);font-size:17px;line-height:1.6}
 .ws-wrap{max-width:1280px;margin:0 auto;padding:0 28px}
 .ws h1,.ws h2,.ws h3{color:var(--c-ink);margin:0}
-.ws-serif{font-family:var(--f-serif);font-weight:500;letter-spacing:-.01em}
+.ws-serif{font-family:var(--f-ui);font-weight:800;letter-spacing:-.015em}
 .ws-crumbs{max-width:1280px;margin:0 auto;padding:16px 28px 0;font:500 15px var(--f-ui);color:var(--c-muted)}
 .ws-crumbs a{color:var(--c-teal);text-decoration:none}
 .ws-crumbs a:hover{text-decoration:underline}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { HospitalInfo, RoomTariff } from '../types';
 import { Bed, ShieldCheck, CreditCard, CheckCircle2, FileText, AlertCircle, Sparkles, Building2, PhoneCall } from 'lucide-react';
 
@@ -6,6 +7,59 @@ interface Props {
   hospitalInfo: HospitalInfo;
   onBookClick?: () => void;
 }
+
+const yes = (t: RoomTariff, re: RegExp) => t.features.some(f => re.test(f));
+const rupees = (n?: number) => (n ? `₹${n.toLocaleString('en-IN')}` : 'Call');
+
+/** All room types side by side: one row per question a family asks, the ICU set apart in navy. */
+const RoomCompare: React.FC<{ tariffs: RoomTariff[] }> = ({ tariffs }) => {
+  const order = (t: RoomTariff) => (/general/i.test(t.category) ? 0 : /semi/i.test(t.category) ? 1 : /icu|intensive/i.test(t.category) ? 3 : 2);
+  const cols = [...tariffs].sort((a, b) => order(a) - order(b));
+  const icu = (t: RoomTariff) => /icu|intensive/i.test(t.category);
+  const mark = (v: boolean | string) => (v === true ? <span className="rc-yes" aria-label="Yes">✓</span> : v === false ? <span className="rc-no" aria-label="No">–</span> : v);
+  const rows: Array<[string, (t: RoomTariff) => React.ReactNode]> = [
+    ['Daily charge', t => <b className="rc-price">{rupees(t.pricePerDay)}</b>],
+    ['Air conditioning', t => mark(yes(t, /air|ac\b|climate/i))],
+    ['Attendant bed', t => mark(yes(t, /attendant/i))],
+    ['Bathroom', t => (yes(t, /attached|private.*(bath|restroom)/i) ? 'Attached' : yes(t, /shared/i) ? 'Shared' : mark(false))],
+    ['Television', t => mark(yes(t, /tele|\btv\b/i))],
+  ];
+  return (
+    <div className="rc">
+      <div className="rc-scroll">
+        <table className="rc-table">
+          <thead>
+            <tr>
+              <th scope="col"><span className="sr-only">Compare</span></th>
+              {cols.map(t => (
+                <th key={t.category} scope="col" className={icu(t) ? 'rc-icu' : ''}>
+                  <span className="rc-type">{icu(t) ? 'Critical care' : 'Room'}</span>
+                  {t.category.replace(/\s*\(ICU\)/i, '')}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, cell]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {cols.map(t => <td key={t.category} className={icu(t) ? 'rc-icu' : ''}>{cell(t)}</td>)}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">About</th>
+              {cols.map(t => <td key={t.category} className={`rc-desc ${icu(t) ? 'rc-icu' : ''}`}>{t.description}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="rc-foot">
+        <p>Room charge only. Treatment, medicines and tests are billed separately. ICU admission is decided by our doctors.</p>
+        <Link to="/rooms" className="rc-link">See each room in detail →</Link>
+      </div>
+    </div>
+  );
+};
 
 export const TariffsSection: React.FC<Props> = ({ hospitalInfo, onBookClick }) => {
   const [activeTab, setActiveTab] = useState<'TARIFFS' | 'INSURANCE'>('TARIFFS');
@@ -102,89 +156,7 @@ export const TariffsSection: React.FC<Props> = ({ hospitalInfo, onBookClick }) =
         {/* Tab 1: Room Tariffs */}
         {activeTab === 'TARIFFS' && (
           <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {tariffs.map((t, idx) => {
-                const isICU = t.category.toLowerCase().includes('icu');
-                return (
-                  <div
-                    key={t.category}
-                    className={`rounded-3xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between relative overflow-hidden ${
-                      isICU
-                        ? 'bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white border-blue-600/50 shadow-xl shadow-blue-900/20'
-                        : 'bg-white text-slate-900 border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300'
-                    }`}
-                  >
-                    {isICU && (
-                      <div className="absolute top-0 right-0 bg-blue-600 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-bl-xl text-white flex items-center gap-1">
-                        <Sparkles className="w-3 h-3" />
-                        Critical Care
-                      </div>
-                    )}
-
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold ${
-                            isICU ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'
-                          }`}
-                        >
-                          <Bed className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className={`font-extrabold text-base sm:text-lg ${isICU ? 'text-white' : 'text-slate-900'}`}>
-                            {t.category}
-                          </h3>
-                          <span className={`text-[11px] ${isICU ? 'text-blue-300' : 'text-slate-500'}`}>
-                            Inpatient Care
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="pt-2 border-t border-slate-100">
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
-                          <span>Dedicated inpatient care</span>
-                        </div>
-                        <p className={`text-xs mt-3 leading-relaxed ${isICU ? 'text-slate-300' : 'text-slate-600'}`}>
-                          {t.description}
-                        </p>
-                      </div>
-
-                      <div className="space-y-2 pt-2">
-                        <div className={`text-[11px] font-bold uppercase tracking-wider ${isICU ? 'text-blue-300' : 'text-slate-700'}`}>
-                          Key Inclusions:
-                        </div>
-                        <ul className="space-y-1.5">
-                          {t.features.map((feat) => (
-                            <li key={feat} className="flex items-start gap-2 text-xs">
-                              <CheckCircle2
-                                className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                  isICU ? 'text-emerald-400' : 'text-emerald-600'
-                                }`}
-                              />
-                              <span className={isICU ? 'text-slate-200' : 'text-slate-700'}>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="pt-6 mt-6 border-t border-slate-100/10">
-                      <a
-                        href={`tel:${hospitalInfo.phone}`}
-                        className={`w-full min-h-[40px] rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                          isICU
-                            ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-md'
-                            : 'bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-700 border border-slate-200'
-                        }`}
-                      >
-                        <PhoneCall className="w-3.5 h-3.5" />
-                        <span>Enquire Admission</span>
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <RoomCompare tariffs={tariffs} />
 
             {/* Note banner */}
             <div className="p-4 sm:p-5 bg-blue-50/80 rounded-2xl border border-blue-200 text-xs text-blue-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">

@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useHospital } from './HospitalContext';
 import { AppointmentSection } from '../sections/AppointmentSection';
 import { useTimeOfDay } from '../components/LivingBuilding';
 import { HospitalScene } from '../components/HospitalScene';
-import { DirectoryBoard } from '../components/DirectoryBoard';
-import { IMPACT, WHATSAPP, WHATSAPP_HELP } from '../content/brochure';
-import { Clock3, Scissors, BedDouble, Bike, Phone } from 'lucide-react';
+import { DoctorCard } from '../components/DoctorCard';
+import { useSchedules } from '../components/useSchedules';
+import { nextOpd, localPhoto } from '../content/doctors';
+import { IMPACT, WHATSAPP, WHATSAPP_HELP, cleanDept } from '../content/brochure';
+import { Clock3, Scissors, BedDouble, Bike, Phone, ArrowRight, Pill, MessageCircle, Home } from 'lucide-react';
 import './home.css';
 
 const EMERGENCY_TEL = '+918867755541';
@@ -17,6 +19,12 @@ const ADMISSIONS = IMPACT.find(i => i.label === 'admissions')?.value ?? '30,000+
 export const HomePage: React.FC = () => {
   const time = useTimeOfDay();
   const { departments, doctors, preselectedDoctorId } = useHospital();
+  const sessions = useSchedules();
+  const [dept, setDept] = useState('all');
+  const deptName = (id: string) => cleanDept(departments.find(d => d.id === id)?.name ?? '');
+  const withDoctors = departments.filter(d => doctors.some(x => x.departmentId === d.id));
+  const sorted = [...doctors].sort((a, b) => Number(localPhoto(b.photoUrl)) - Number(localPhoto(a.photoUrl)));
+  const shownDocs = dept === 'all' ? sorted.slice(0, 8) : sorted.filter(d => d.departmentId === dept);
 
   return (
     <div className="wc-home">
@@ -39,61 +47,74 @@ export const HomePage: React.FC = () => {
         </ul>
       </HospitalScene>
 
-      {/* 2. Departments and doctors: the lobby directory board */}
-      <section className="wc-board" id="doctors" aria-labelledby="wc-doc-title">
+      {/* 2. Doctors: round profile cards, filtered by department */}
+      <section className="hm-docs" id="doctors" aria-labelledby="wc-doc-title">
         <div className="wc-wrap">
-          <div className="wc-head">
+          <div className="hm-head">
             <div>
               <h2 id="wc-doc-title">Find your doctor</h2>
-              <p className="wc-intro">Choose a department on the board to meet its doctor, see the OPD days and book a free time.</p>
+              <p>{doctors.length ? `${doctors.length} specialists` : 'Our specialists'}, with their OPD days and free times. Choose a department.</p>
             </div>
+            <Link className="hm-all" to="/doctors">See all doctors <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
-          <DirectoryBoard departments={departments} doctors={doctors} />
+          <div className="hm-depts" role="tablist" aria-label="Department">
+            <button type="button" role="tab" aria-selected={dept === 'all'} onClick={() => setDept('all')}>All</button>
+            {withDoctors.map(d => (
+              <button key={d.id} type="button" role="tab" aria-selected={dept === d.id} onClick={() => setDept(d.id)}>{cleanDept(d.name)}</button>
+            ))}
+          </div>
+          <ul className="dc-grid">
+            {shownDocs.map(d => <DoctorCard key={d.id} doc={d} dept={deptName(d.departmentId)} next={nextOpd(sessions.filter(s => s.doctorId === d.id))} />)}
+          </ul>
+          {dept === 'all' && doctors.length > shownDocs.length && (
+            <p className="hm-more"><Link to="/doctors">See all {doctors.length} doctors <ArrowRight size={18} aria-hidden="true" /></Link></p>
+          )}
         </div>
       </section>
 
-      {/* 3. Care that reaches home: pharmacy, WhatsApp, home visits */}
-      <section className="wc-beyond" aria-labelledby="wc-beyond-title">
+      {/* 3. Care beyond the hospital: pharmacy, WhatsApp, home visits, three even cards */}
+      <section className="hm-care" aria-labelledby="wc-beyond-title">
         <div className="wc-wrap">
-          <div className="wc-head">
+          <div className="hm-head">
             <div>
               <h2 id="wc-beyond-title">Care beyond the hospital</h2>
-              <p className="wc-intro">Medicines delivered, nursing at home, and the hospital one message away.</p>
+              <p>Medicines delivered, nursing at home, and the hospital one message away.</p>
             </div>
           </div>
-          <div className="cb-grid">
-            <article className="cb-pharma">
-              <img src="/images/vedh-pharma.webp" alt="The Vedh Pharma counter at the hospital entrance" loading="lazy" />
-              <div className="cb-pharma-text">
-                <h3>Vedh Pharma</h3>
-                <p>Inside the hospital, open 24×7. Free doorstep delivery within 5 km.</p>
-                <a className="wc-link" href={`tel:${EMERGENCY_TEL}`}>Call to order · 88677 55541</a>
+          <div className="hm-care-grid">
+            <article className="hm-card">
+              <img className="hm-card-img" src="/images/vedh-pharma.webp" alt="The Vedh Pharma counter at the hospital entrance" loading="lazy" />
+              <div className="hm-card-body">
+                <span className="hm-ico"><Pill size={22} aria-hidden="true" /></span>
+                <h3>Vedh Pharma, 24×7</h3>
+                <p>Inside the hospital, open day and night. Free doorstep delivery within 5 km.</p>
+                <a className="hm-btn" href={`tel:${EMERGENCY_TEL}`}><Phone size={18} aria-hidden="true" /> Call to order</a>
               </div>
             </article>
 
-            <article className="cb-wa">
-              <div className="cb-phone" aria-hidden="true">
-                <div className="cb-phone-bar"><span /> We Care Multi Speciality Hospital<small>online</small></div>
-                <p className="cb-bubble">How may I assist you?</p>
-                <ul>{WHATSAPP_HELP.map(w => <li key={w}>{w}</li>)}</ul>
-              </div>
-              <div>
-                <h3>We are one tap away</h3>
-                <p>Book, ask about home care or the pharmacy, or request a callback on WhatsApp.</p>
-                <a className="wc-btn wc-btn-primary" href={WHATSAPP.link} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+            <article className="hm-card hm-card-wa">
+              <div className="hm-card-body">
+                <span className="hm-ico"><MessageCircle size={22} aria-hidden="true" /></span>
+                <h3>We are one message away</h3>
+                <p>Message us on WhatsApp for any of these:</p>
+                <ul className="hm-wa-list">{WHATSAPP_HELP.map(w => <li key={w}>{w}</li>)}</ul>
+                <a className="hm-btn hm-btn-wa" href={WHATSAPP.link} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp</a>
               </div>
             </article>
 
-            <article className="cb-home">
-              <h3>Care at home</h3>
-              <p className="cb-home-sub">Book a home visit</p>
-              <ul className="cb-check">
-                <li>Nursing: dressing, injections, catheter and tracheostomy care</li>
-                <li>Blood, urine and other samples collected</li>
-                <li>Physiotherapy with a plan made for you</li>
-                <li>Oxygen concentrator, wheelchair, cot: rent or buy</li>
-              </ul>
-              <Link className="wc-link" to="/patient-guide#home-care">All home care services</Link>
+            <article className="hm-card">
+              <div className="hm-card-body">
+                <span className="hm-ico"><Home size={22} aria-hidden="true" /></span>
+                <h3>Care at home</h3>
+                <p>Book a home visit from our team.</p>
+                <ul className="hm-check">
+                  <li>Nursing: dressing, injections, catheter and tracheostomy care</li>
+                  <li>Blood, urine and other samples collected</li>
+                  <li>Physiotherapy with a plan made for you</li>
+                  <li>Oxygen concentrator, wheelchair, cot: rent or buy</li>
+                </ul>
+                <Link className="hm-btn hm-btn-ghost" to="/patient-guide#home-care">All home care services</Link>
+              </div>
             </article>
           </div>
         </div>

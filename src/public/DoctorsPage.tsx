@@ -1,16 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useHospital } from './HospitalContext';
 import { useSchedules } from '../components/useSchedules';
 import { cleanDept, knFor, treatmentsFor, PHONES } from '../content/brochure';
-import { doctorSlug, initials, localPhoto, nextOpd, opdToday } from '../content/doctors';
+import { localPhoto, nextOpd, opdToday } from '../content/doctors';
+import { DoctorCard } from '../components/DoctorCard';
 
 /** Find a doctor: a photography-led directory of every specialist. */
 export const DoctorsPage: React.FC = () => {
-  const { doctors, departments, handleBookDoctorDirectly } = useHospital();
+  const { doctors, departments } = useHospital();
   const sessions = useSchedules();
-  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState('');
   const dept = params.get('dept') ?? 'all';
@@ -38,69 +38,51 @@ export const DoctorsPage: React.FC = () => {
     setParams(next, { replace: true });
   };
   const filtered = dept !== 'all' || today || q.trim();
-  const request = (id: string) => { handleBookDoctorDirectly(id); navigate('/appointment'); };
 
   return (
-    <div className="ws">
-      <nav className="ws-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span>Find a doctor</nav>
-      <div className="ws-wrap">
-        <header className="ws-intro dr-intro">
-          <div>
-            <h1>Find the right doctor.</h1>
-            <p>Explore our specialists, what they treat and their consultation timings.</p>
+    <div className="pg">
+      <header className="pg-hero">
+        <div className="pg-wrap">
+          <nav className="pg-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span>Find a doctor</nav>
+          <div className="pg-hero-row">
+            <div>
+              <h1>Find the right doctor</h1>
+              <p>{doctors.length} specialists. See what they treat, their OPD days, and book a free time.</p>
+            </div>
+            <label className="pg-search">
+              <Search size={20} aria-hidden="true" />
+              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Doctor, department or treatment" aria-label="Search by doctor, department or treatment" />
+              {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search"><X size={18} /></button>}
+            </label>
           </div>
-          <label className="dr-search">
-            <Search size={20} aria-hidden="true" />
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Doctor, department or treatment" aria-label="Search by doctor, department or treatment" />
-            {q && <button type="button" onClick={() => setQ('')} aria-label="Clear search"><X size={18} /></button>}
-          </label>
-        </header>
+        </div>
+      </header>
 
-        <div className="dr-filters" role="group" aria-label="Filter doctors">
-          <div className="dr-tabs" role="tablist" aria-label="Department">
+      <div className="pg-wrap pg-body">
+        <div className="pg-filters">
+          <div className="hm-depts" role="tablist" aria-label="Department">
             <button type="button" role="tab" aria-selected={dept === 'all'} onClick={() => setDept('all')}>All specialities</button>
             {withDoctors.map(d => (
               <button key={d.id} type="button" role="tab" aria-selected={dept === d.id} onClick={() => setDept(d.id)}>{cleanDept(d.name)}</button>
             ))}
           </div>
-          <div className="dr-filter-row">
-            <label className="dr-check">
+          <div className="pg-filter-row">
+            <label className="pg-check">
               <input type="checkbox" checked={today} onChange={e => setToday(e.target.checked)} disabled={!sessions.length} />
-              <span>OPD today</span>
+              <span>In OPD today</span>
             </label>
-            <span className="dr-count" aria-live="polite">{shown.length} {shown.length === 1 ? 'doctor' : 'doctors'}</span>
-            {filtered && <button type="button" className="ws-link dr-clear" onClick={() => { setQ(''); setToday(false); setDept('all'); }}>Clear filters</button>}
+            <span aria-live="polite">{shown.length} {shown.length === 1 ? 'doctor' : 'doctors'}</span>
+            {filtered && <button type="button" className="pg-clear" onClick={() => { setQ(''); setToday(false); setDept('all'); }}>Clear filters</button>}
           </div>
         </div>
 
-        <ul className="dr-grid">
-          {shown.map(d => {
-            const next = nextOpd(sessionsOf(d.id));
-            const slug = doctorSlug(d);
-            return (
-              <li key={d.id} className="dr-card">
-                <Link to={`/doctors/${slug}`} className="dr-photo" aria-label={`View profile of ${d.name}`}>
-                  {localPhoto(d.photoUrl) ? <img src={d.photoUrl} alt="" loading="lazy" /> : <span className="dr-initials" aria-hidden="true">{initials(d.name)}</span>}
-                </Link>
-                <div className="dr-body">
-                  <p className="dr-dept">{deptName(d.departmentId)}</p>
-                  <h2 className="ws-serif"><Link to={`/doctors/${slug}`}>{d.name}</Link></h2>
-                  <p className="dr-role">{d.designation || `Consultant, ${deptName(d.departmentId)}`}</p>
-                  <p className="dr-qual">{d.qualification}</p>
-                  <p className="dr-next">{next ? <><span className="dot" aria-hidden="true" />Next OPD: <b>{next}</b></> : <>Call reception for timings</>}</p>
-                  <div className="dr-actions">
-                    <button type="button" className="ws-btn ws-btn-primary" onClick={() => request(d.id)}>Request appointment</button>
-                    <Link to={`/doctors/${slug}`} className="ws-link">View profile</Link>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+        <ul className="dc-grid">
+          {shown.map(d => <DoctorCard key={d.id} doc={d} dept={deptName(d.departmentId)} next={nextOpd(sessionsOf(d.id))} />)}
         </ul>
         {!shown.length && (
-          <div className="dr-empty">
-            <p>No doctor matches these filters.</p>
-            <p>Clear the filters, or call reception on <a className="ws-link" href={`tel:${PHONES.appointments.tel}`}>{PHONES.appointments.label}</a> and we will help you choose.</p>
+          <div className="pg-empty">
+            <p><b>No doctor matches these filters.</b></p>
+            <p>Clear the filters, or call reception on <a href={`tel:${PHONES.appointments.tel}`}>{PHONES.appointments.label}</a> and we will help you choose.</p>
           </div>
         )}
       </div>
