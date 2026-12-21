@@ -48,3 +48,23 @@ export const opdToday = (sessions: Session[]) => sessions.some(s => s.day === da
 export const treatmentItems = (text: string) =>
   text.replace(/\.$/, '').split(/,\s*(?:and\s+)?|\s+and\s+/).map(t => t.trim()).filter(Boolean)
     .map(t => t.charAt(0).toUpperCase() + t.slice(1));
+
+/** A soft colour per department for the doctor ID badge (background, text). Text is the darkest shade of the same hue. */
+const TONES: Array<[RegExp, string, string]> = [
+  [/ortho/i, '#DCEBFA', '#0C447C'],
+  [/gyn|obst/i, '#FBE3EA', '#72243E'],
+  [/pulmo|chest|resp/i, '#DDF3EE', '#085041'],
+  [/pediat|paediat|child/i, '#FFF1D6', '#633806'],
+  [/nephro|kidney/i, '#EAE6FB', '#3C3489'],
+  [/ent|ear/i, '#E6F3DF', '#27500A'],
+  [/neuro/i, '#F1E6F8', '#5B2C7A'],
+  [/surg/i, '#FBE9E1', '#712B13'],
+  [/derma|skin/i, '#FCE8EE', '#7A2440'],
+  [/uro/i, '#E2F0F7', '#0E4050'],
+  [/dent/i, '#EEF6E2', '#314A15'],
+  [/medicine|physician|critical|icu/i, '#E8F6F9', '#135468'],
+];
+export const deptTone = (dept: string) => {
+  const t = TONES.find(([re]) => re.test(dept));
+  return t ? { bg: t[1], fg: t[2] } : { bg: '#E8F6F9', fg: '#135468' };
+};

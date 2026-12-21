@@ -4,10 +4,10 @@
    Homepage-only styles stay in home.css; this file never restyles the hero.
    ===================================================================== */
 :root{
-  --c-white:#ffffff; --c-ivory:#eef3f9; --c-ivory-2:#e3ebf4;
-  --c-ink:#0f2a4a; --c-body:#2b3a4a; --c-muted:#526274;
-  --c-teal:#1a5fb4; --c-teal-hover:#154c91; --c-teal-tint:#eaf2fb; --c-teal-line:#a9c4e6;
-  --c-line:#d6e0eb; --c-field:#7d8fa3;
+  --c-white:#ffffff; --c-ivory:#EAF0F1; --c-ivory-2:#EAF0F1;
+  --c-ink:#1A2E33; --c-body:#33464B; --c-muted:#5B6E73;
+  --c-teal:#1A7690; --c-teal-hover:#186A82; --c-teal-tint:#E8F6F9; --c-teal-line:#a9c4e6;
+  --c-line:#D5DFE1; --c-field:#7A8D92;
   --c-red:#af201d; --c-red-tint:#fbeceb; --c-green:#17643b; --c-green-tint:#e7f2ec;
   --f-serif:"Newsreader",Georgia,"Times New Roman",serif;
   --f-ui:"Manrope","Inter",system-ui,sans-serif;

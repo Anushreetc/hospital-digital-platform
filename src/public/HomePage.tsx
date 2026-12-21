@@ -64,7 +64,7 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
           <ul className="dc-grid">
-            {shownDocs.map(d => <DoctorCard key={d.id} doc={d} dept={deptName(d.departmentId)} next={nextOpd(sessions.filter(s => s.doctorId === d.id))} />)}
+            {shownDocs.map(d => <DoctorCard key={d.id} doc={d} dept={deptName(d.departmentId)} next={nextOpd(sessions.filter(s => s.doctorId === d.id))} days={sessions.filter(s => s.doctorId === d.id).map(s => s.day)} />)}
           </ul>
           {dept === 'all' && doctors.length > shownDocs.length && (
             <p className="hm-more"><Link to="/doctors">See all {doctors.length} doctors <ArrowRight size={18} aria-hidden="true" /></Link></p>

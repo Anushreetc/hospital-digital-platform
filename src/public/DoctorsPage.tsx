@@ -77,7 +77,7 @@ export const DoctorsPage: React.FC = () => {
         </div>
 
         <ul className="dc-grid">
-          {shown.map(d => <DoctorCard key={d.id} doc={d} dept={deptName(d.departmentId)} next={nextOpd(sessionsOf(d.id))} />)}
+          {shown.map(d => <DoctorCard key={d.id} doc={d} dept={deptName(d.departmentId)} next={nextOpd(sessionsOf(d.id))} days={sessionsOf(d.id).map(s => s.day)} />)}
         </ul>
         {!shown.length && (
           <div className="pg-empty">
