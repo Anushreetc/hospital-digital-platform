@@ -13,6 +13,8 @@ import { ContactPage } from './ContactPage';
 import { AppointmentPage } from './AppointmentPage';
 import { TrackPage } from './TrackPage';
 import { CloserLookPage } from './CloserLookPage';
+import { DoctorProfilePage } from './DoctorProfilePage';
+import { RoomsPage } from './RoomsPage';
 import { PatientLoginPage } from './PatientLoginPage';
 import { PatientPortalPage } from './PatientPortalPage';
 
@@ -26,6 +28,8 @@ export const PublicApp: React.FC = () => (
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/doctors" element={<DoctorsPage />} />
+        <Route path="/doctors/:slug" element={<DoctorProfilePage />} />
+        <Route path="/rooms" element={<RoomsPage />} />
         <Route path="/specialities" element={<SpecialitiesPage />} />
         <Route path="/patient-guide" element={<PatientGuidePage />} />
         <Route path="/contact" element={<ContactPage />} />

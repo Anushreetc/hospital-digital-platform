@@ -8,6 +8,7 @@ import { DoctorDetailModal } from '../components/DoctorDetailModal';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { useHospital } from './HospitalContext';
 import './patient.css';
+import './site.css';
 
 export const PublicLayout: React.FC = () => {
   const { session, profile } = useAuth();

@@ -265,7 +265,7 @@
 }
 
 /* Hero: shorter so the directory board starts on the first screen; numbers line */
-.scene{height:calc(100svh - 96px);min-height:640px}
+.scene{height:100svh;min-height:680px}
 .scene .scene-impact{list-style:none;margin:26px 0 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid rgba(238,242,246,.22);max-width:560px}
 .scene .scene-impact li{color:#c9d3de;font-size:15px}
 .scene .scene-impact b{color:#fff;font-size:20px;font-weight:600;margin-right:3px}

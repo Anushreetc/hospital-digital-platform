@@ -697,13 +697,6 @@
 .wc-call>div:first-child .bg-slate-50{background:#fff!important;border-color:var(--bb-line)!important}
 .wc-call>div:first-child button:hover{color:var(--bb-ink)!important}
 /* footer */
-.hospital-site footer{background:#d4eaf7!important;color:var(--bb-body)!important;border-top-color:var(--bb-line)!important}
-.hospital-site footer .text-white,.hospital-site footer h3,.hospital-site footer h4,.hospital-site footer strong{color:var(--bb-ink)!important}
-.hospital-site footer .text-slate-300,.hospital-site footer .text-slate-400,.hospital-site footer p,.hospital-site footer li,.hospital-site footer span{color:var(--bb-body)}
-.hospital-site footer .text-slate-500,.hospital-site footer svg{color:var(--bb-blue)!important}
-.hospital-site footer a:hover{color:var(--bb-blue)!important}
-.hospital-site footer [class*="border-"]{border-color:var(--bb-line)!important}
-.hospital-site footer [class*="bg-"]:not(img){background-color:transparent}
 .wc-skin iframe[src*="google.com/maps"],.wc-skin iframe[src*="maps.google"]{filter:saturate(.8)}
 /* Phones: departments as a swipeable row, the doctor's nameplate straight under it */
 @media(max-width:860px){

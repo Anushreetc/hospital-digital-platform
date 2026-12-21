@@ -84,7 +84,7 @@ export const ContactSection: React.FC<Props> = ({ hospitalInfo }) => {
                 </div>
               </div>
 
-              <div className="border-t border-slate-200/60 pt-3 sm:pt-4">
+              <div id="management" className="scroll-mt-28 border-t border-slate-200/60 pt-3 sm:pt-4">
                 <h4 className="font-bold text-slate-900 text-sm">Hospital management</h4>
                 <ul className="mt-2 space-y-2">
                   {LEADERSHIP.map(l => (
